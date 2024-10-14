@@ -1,0 +1,45 @@
+{
+    "weapons": [{
+        "id": 1,
+        "name": "Sting",
+        "description": "The sword used by our favorite protaganist Bilbo Baggings.",
+        "type": "sword",
+        "magic_bonus": -1,
+        "melee_bonus": 3,
+        "ranged_bonus": -2
+    }, 
+    {   
+        "id": 2,
+        "name": "Longbow",
+        "description": "The bow used by most elves.",
+        "type": "bow",
+        "magic_bonus": -2,
+        "melee_bonus": 2,
+        "ranged_bonus": 5
+    },
+    {   
+        "id": 3,
+        "name": "Gandalfs Staff",
+        "description": "The most iconic staff known to mankind.",
+        "type": "staff",
+        "magic_bonus": 5,
+        "melee_bonus": -3,
+        "ranged_bonus": 1
+    },
+    {   
+        "id": 4,
+        "name": "",
+        "type": "staff",
+        "magic_bonus": 0,
+        "melee_bonus": 0,
+        "ranged_bonus": 0
+    },
+    {   "id": 5,
+        "name": "",
+        "type": "sword",
+        "magic_bonus": 0,
+        "melee_bonus": 0,
+        "ranged_bonus": 0
+    }],
+    "users": {}
+}
