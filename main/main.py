@@ -2,46 +2,41 @@ import tkinter as tk
 from tkinter import ttk
 from PIL import Image, ImageTk
 
-
 def resize_image(event):
-    global new_image  # To keep a reference to avoid garbage collection
+    window = event.widget.winfo_toplevel()
 
-    # Get the new dimensions of the window
-    new_width = event.width
-    new_height = event.height
+    new_width = window.winfo_width()
+    new_height = window.winfo_height()
 
-    # Avoid running this code if the window size hasn't changed
-    if new_width == resize_image.last_width and new_height == resize_image.last_height:
+    if new_width == window.last_width and new_height == window.last_height:
         return
-    resize_image.last_width, resize_image.last_height = new_width, new_height
 
-    # Resize the image to fit the window dimensions (stretching it)
-    resized = original_image.resize((new_width, new_height), Image.Resampling.LANCZOS)
+    window.last_width, window.last_height = new_width, new_height
+
+    resized = window.original_image.resize((new_width, new_height), Image.Resampling.LANCZOS)
     new_image = ImageTk.PhotoImage(resized)
 
-    # Update the image on the label
-    background_image.config(image=new_image)
-    background_image.image = new_image  # Keep a reference to avoid garbage collection
+    window.background_image.config(image=new_image)
+    window.background_image.image = new_image
 
+def main():
+    original_image = Image.open("./Images/start_screen.jpg")
 
-# Initialize the resize_image attributes to store last window dimensions
-resize_image.last_width = 0
-resize_image.last_height = 0
+    start_screen = tk.Tk()
+    start_screen.title("Joep's adventures in wonderland")
+    start_screen.geometry("1000x600")
 
-# Load the image using PIL
-original_image = Image.open("./Images/start_screen.jpg")
+    background_image = ttk.Label(start_screen)
+    background_image.pack(fill="both", expand=True)
 
-# Set up the main window
-start_screen = tk.Tk()
-start_screen.title("Press a button to start")
-start_screen.geometry("600x600")
+    start_screen.original_image = original_image
+    start_screen.background_image = background_image
+    start_screen.last_width = 0
+    start_screen.last_height = 0
 
-# Create a label to display the image
-background_image = ttk.Label(start_screen)
-background_image.pack(fill="both", expand=True)
+    start_screen.bind("<Configure>", resize_image)
 
-# Bind the resize event to the function
-start_screen.bind("<Configure>", resize_image)
+    start_screen.mainloop()
 
-# Start the Tkinter event loop
-start_screen.mainloop()
+if __name__ == "__main__":
+    main()
