@@ -74,7 +74,7 @@
     {
       "id": 3,
       "name": "Smeagol",
-      "description": "My precious... Also known as Gollum, Smeagol is a hobbit who has been corrupte by the ring of power for eternity.",
+      "description": "My precious... Also known as Gollum, Smeagol is a hobbit who has been corrupted by the ring of power for eternity.",
       "species": "Hobbit",
       "stats": {
         "health_points": 12,
@@ -119,9 +119,11 @@
             {
               "id": 1,
               "option1": {
+                "battle": false,
                 "text": "What is this great danger?"
               },
               "option2": {
+                "battle": false,
                 "text": "long time no see",
                 "response": [
                   "Elrond: there is no time for that"
@@ -135,9 +137,11 @@
             {
               "id": 2,
               "option1": {
+                "battle": false,
                 "text": "So what is the plan."
               },
               "option2": {
+                "battle": false,
                 "text": "Calm down Elrond.",
                 "response": [
                   "Elrond: Indeed there is no time for that."
@@ -154,12 +158,14 @@
             {
               "id": 3,
               "option1": {
+                "battle": false,
                 "text": "I choose the sword.",
                 "response": [
                   "excellent choice"
                 ]
               },
               "option2": {
+                "battle": false,
                 "text": "I choose the bow.",
                 "response": [
                   "excellent choice"
@@ -183,7 +189,7 @@
                 "battle": true,
                 "text": "Yes",
                 "win_response": [
-                  "you tell everything to Erlond everything and that you managed to win thanks to {item 2}",
+                  "you tell everything to Erlond everything and that you managed to win thanks to {item}",
                   "Erlond: Good to see that you made it back in one piece. Thank you so much. Rivendell in debt to you."
                 ],
                 "lose_response": [

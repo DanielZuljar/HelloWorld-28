@@ -6,3 +6,14 @@ def get_json_data():
         json_data = json.load(file)
 
     return json_data
+
+
+def replace_in_string(string, replacement):
+    new_string = ""
+    if "{selected character}" in string:
+        new_string = string.replace("{selected character}", replacement)
+
+    elif "{item}" in string:
+        new_string = string.replace("{item}", replacement)
+
+    return new_string
