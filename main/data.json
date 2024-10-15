@@ -44,19 +44,60 @@
       "ranged_bonus": 0
     }
   ],
-  "characters": {
-    "id": 1,
-    "name": "Frodo Balings",
-    "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
-    "species": "Hobbit",
-    "stats": {
-      "health_points": 15,
-      "armor": 3,
-      "magic_damage": 0,
-      "melee_damage": 5,
-      "ranged_damage": 2
+  "characters": [
+    {
+      "id": 1,
+      "name": "Frodo Balings",
+      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+      "species": "Hobbit",
+      "stats": {
+        "health_points": 15,
+        "armor": 3,
+        "magic_damage": 0,
+        "melee_damage": 5,
+        "ranged_damage": 2
+      }
+    },
+    {
+      "id": 2,
+      "name": "Frodo Balings",
+      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+      "species": "Hobbit",
+      "stats": {
+        "health_points": 15,
+        "armor": 3,
+        "magic_damage": 0,
+        "melee_damage": 5,
+        "ranged_damage": 2
+      }
+    },
+    {
+      "id": 3,
+      "name": "Frodo Balings",
+      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+      "species": "Hobbit",
+      "stats": {
+        "health_points": 15,
+        "armor": 3,
+        "magic_damage": 0,
+        "melee_damage": 5,
+        "ranged_damage": 2
+      }
+    },
+    {
+      "id": 4,
+      "name": "Frodo Balings",
+      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+      "species": "Hobbit",
+      "stats": {
+        "health_points": 15,
+        "armor": 3,
+        "magic_damage": 0,
+        "melee_damage": 5,
+        "ranged_damage": 2
+      }
     }
-  },
+  ],
   "story_data": [
     {
       "story_1": [
