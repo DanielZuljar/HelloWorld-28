@@ -47,7 +47,7 @@
   "characters": [
     {
       "id": 1,
-      "name": "Frodo Balings",
+      "name": "Frodo Baggings",
       "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
       "species": "Hobbit",
       "stats": {
@@ -60,35 +60,48 @@
     },
     {
       "id": 2,
-      "name": "Frodo Balings",
-      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
-      "species": "Hobbit",
+      "name": "Gandalf the Grey",
+      "description": "A wise and powerful wizard, known for his renowned knowledge of ancient lore and magical fireworks.",
+      "species": "Istari",
       "stats": {
-        "health_points": 15,
-        "armor": 3,
-        "magic_damage": 0,
-        "melee_damage": 5,
-        "ranged_damage": 2
+        "health_points": 20,
+        "armor": 4,
+        "magic_damage": 10,
+        "melee_damage":3,
+        "ranged_damage": 5
       }
     },
     {
       "id": 3,
-      "name": "Frodo Balings",
-      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+      "name": "Smeagol",
+      "description": "My precious... Also known as Gollum, Smeagol is a hobbit who has been corrupte by the ring of power for eternity.",
       "species": "Hobbit",
       "stats": {
-        "health_points": 15,
-        "armor": 3,
+        "health_points": 12,
+        "armor": 5,
         "magic_damage": 0,
-        "melee_damage": 5,
+        "melee_damage": 10,
         "ranged_damage": 2
       }
     },
     {
       "id": 4,
-      "name": "Frodo Balings",
-      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
-      "species": "Hobbit",
+      "name": "Legolas",
+      "description": "A skilled Elven warrior from the Woodland Realm, known for his grace, agility, and keen archery skills.",
+      "species": "Elf",
+      "stats": {
+        "health_points": 15,
+        "armor": 3,
+        "magic_damage": 0,
+        "melee_damage": 5,
+        "ranged_damage": 2
+      }
+    },
+    {
+      "id": 5,
+      "name": "Gimli",
+      "description": "The mighty dwarf! Full of courage, built like a powerhouse, nobody gets in his way!",
+      "species": "Dwarf",
       "stats": {
         "health_points": 15,
         "armor": 3,
