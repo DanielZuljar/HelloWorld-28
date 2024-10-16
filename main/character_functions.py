@@ -1,25 +1,67 @@
+from pyglet import image
+
 from data import get_json_data
 from tkinter import *
 from main import main_menu
+from PIL import Image, ImageTk
+
 
 def return_to_main_menu(root, fontsize):
     main_menu(root, fontsize)
 
-def create_choose_character_screen(root):
+def create_choose_character_screen(root, fontsize):
     for widget in root.winfo_children():
         widget.destroy()
 
     root.title("Choose Character")
     choose_character_label = Label(text="Choose your character!")
-    button_frodo = Button(root, text="Frodo Baggings")
-    button_gandalf = Button(root, text="Gandalf the Grey")
-    button_smeagol = Button(root, text="Smeagol")
-    button_legolas = Button(root, text="Legolas")
-    button_gimli = Button(root, text="Gimli")
-    button_custom_character = Button(root, text="Create custom character")
+    choose_character_label.pack(pady=10)
+
+    frodo_image = Image.open('./images/frodo_baggings_profile.png')
+    frodo_image_resized = frodo_image.resize((230, 230))
+    frodo_image_clickable = ImageTk.PhotoImage(frodo_image_resized)
+    frodo_image_frame = Frame(root)
+    frodo_image_frame.pack(side=LEFT, pady=40)
+    button_frodo = Button(frodo_image_frame, image=frodo_image_clickable, command=lambda: adventure_1(root))
+
+    gandalf_image = Image.open('./images/gandalf_gray_profile.png')
+    gandalf_image_resized = gandalf_image.resize((230, 230))
+    gandalf_image_clickable = ImageTk.PhotoImage(gandalf_image_resized)
+    gandalf_image_frame = Frame(root)
+    gandalf_image_frame.pack(side=LEFT, pady=40)
+    button_gandalf = Button(gandalf_image_frame, image=gandalf_image_clickable, command=lambda: adventure_1(root))
+
+
+    smeagol_image = Image.open('./images/smeagol_profile.png')
+    smeagol_image_resized = smeagol_image.resize((230, 230))
+    smeagol_image_clickable = ImageTk.PhotoImage(smeagol_image_resized)
+    smeagol_image_frame = Frame(root)
+    smeagol_image_frame.pack(side=LEFT, pady=40)
+    button_smeagol = Button(smeagol_image_frame, image=smeagol_image_clickable, command=lambda: adventure_1(root))
+
+    legolas_image = Image.open('./images/legolas_profile.png')
+    legolas_image_resized = legolas_image.resize((230, 230))
+    legolas_image_clickable = ImageTk.PhotoImage(legolas_image_resized)
+    legolas_image_frame = Frame(root)
+    legolas_image_frame.pack(side=LEFT, pady=20)
+    button_legolas = Button(legolas_image_frame, image=legolas_image_clickable, command=lambda: adventure_1(root))
+
+    gimli_image = Image.open('./images/gimli_profile.png')
+    gimli_image_resized = gimli_image.resize((230, 230))
+    gimli_image_clickable = ImageTk.PhotoImage(gimli_image_resized)
+    gimli_image_frame = Frame(root)
+    gimli_image_frame.pack(side=LEFT, pady=20)
+    button_gimli = Button(gimli_image_frame, image=gimli_image_clickable, command=lambda: adventure_1(root))
+
+    custom_char_image = Image.open('./images/custom_char.png')
+    custom_char_image_resized = custom_char_image.resize((230, 230))
+    custom_char_image_clickable = ImageTk.PhotoImage(custom_char_image_resized)
+    custom_char_image_frame = Frame(root)
+    custom_char_image_frame.pack(side=LEFT, pady=20)
+    button_custom_character = Button(custom_char_image_frame, image=custom_char_image_clickable, command=lambda: adventure_1(root))
 
     choose_character_label.pack()
-    button_frodo.pack()
+    button_frodo.pack(pady=10)
     button_gandalf.pack()
     button_smeagol.pack()
     button_legolas.pack()
@@ -28,6 +70,19 @@ def create_choose_character_screen(root):
 
     return_button = Button(root, text="Return to main menu", command=lambda: return_to_main_menu(root, fontsize)) #return knop werkt nog niet, moet nog gefixt worden.
     return_button.place(x=0, y=0)
+
+
+    frodo_image_frame.image = frodo_image_clickable
+    gandalf_image_frame.image = gandalf_image_clickable
+    smeagol_image_frame.image = smeagol_image_clickable
+    legolas_image_frame.image = legolas_image_clickable
+    gimli_image_frame.image = gimli_image_clickable
+    custom_char_image_frame.image = custom_char_image_clickable
+
+
+def adventure_1(root):
+    for widget in root.winfo_children():
+        widget.destroy()
 
 def choose_character():
     pass

@@ -20,7 +20,7 @@ def open_new_page(root, story_id, fontsize):
     new_label = Label(root, text=f"Your current selected story is... {story_ids[story_id]}", font=('Arial', fontsize))
     new_label.pack(pady=150)
 
-    continue_button = Button(root, text="Continue", command=lambda: create_choose_character_screen(root), font=('Arial', fontsize))
+    continue_button = Button(root, text="Continue", command=lambda: create_choose_character_screen(root, fontsize), font=('Arial', fontsize))
     continue_button.pack(pady=10)
 
     # Add a button to go back to the main page
