@@ -1,88 +1,107 @@
+import json
 from tkinter import *
-from data import *
 
-def no_choice(root):
-    for widget in root.winfo_children():
-        widget.destroy()
-    next_prompt = Button(root, text="Next", padx=25, pady=10, bd=10)
-    menu = Button(root, text="Menu", padx=25, pady=10, bd=10)
-    dialogue = Label(root, text="Dialogue", bg="red")
-    your_character = Label(root, text="Your character", bg="red")
-    next_prompt.place(relx=0.9, rely=0.85)
-    menu.place(relx=0.9, rely=0.075)
-    your_character.place(relx=0.1, rely=0.075)
-    dialogue.place(relx=0.4, rely=0.85)
 
-def two_choices(root, choice1, choice2):
-    for widget in root.winfo_children():
-        widget.destroy()
-    choice_1 = Button(root, text = "Choice 1", padx = 150, pady = 250, bg = "blue")
-    choice_2 = Button(root, text = "Choice 2", padx = 150, pady = 250, bg = "blue")
-    menu = Button(root, text = "Menu", padx = 25, pady = 10, bd=10)
-    dialogue = Label(root, text = "Dialogue", bg = "red")
-    your_character = Label(root, text = "Your character", bg = "red")
-    choice_1.place(relx = 0.1, rely = 0.125)
-    choice_2.place(relx=0.6, rely=0.125)
-    menu.place(relx = 0.9, rely = 0.075)
-    your_character.place(relx=0.1, rely=0.075)
-    dialogue.place(relx = 0.4, rely = 0.85)
-    show_response(root)
+def get_json_data(file_name):
+    with open(file_name, 'r') as f:
+        return json.load(f)
 
-def three_choices(root, choice_1, choice_2, choice_3):
-    for widget in root.winfo_children():
-        widget.destroy()
-    choice_1 = Button(root, text = "Choice 1", padx = 125, pady = 250, bg = "blue")
-    choice_2 = Button(root, text = "Choice 2", padx = 125, pady = 250, bg = "blue")
-    choice_3 = Button(root, text="Choice 2", padx=125, pady=250, bg="blue")
-    menu = Button(root, text = "Menu", padx = 25, pady = 10, bd=10)
-    dialogue = Label(root, text = "Dialogue", bg = "red")
-    your_character = Label(root, text = "Your character", bg = "red")
-    choice_1.place(relx = 0.075, rely = 0.125)
-    choice_2.place(relx = 0.675, rely = 0.125)
-    choice_3.place(relx = 0.375, rely = 0.125)
-    menu.place(relx = 0.9, rely = 0.075)
-    your_character.place(relx=0.1, rely=0.075)
-    dialogue.place(relx = 0.4, rely = 0.85)
-    show_response(root)
 
-def story_next_moment(root):
-    #logica voor save files (heeft voorrang)
+def replace_in_string(dialogue, name):
+    return dialogue.replace("[Character]", name)
+
+
+def run_story(root, story_number):
     json_data = get_json_data("data.json")
-    story_data = json_data['story_data']['story_1']
+    story_data = json_data['story_data'][f'story_{story_number}']
     story_choices = story_data['choices']
-    dialogue_list = []
-    for i in range(len(story_choices)):
-        for dialogue in story_choices[i]['dialogue']:
-            dialogue_list.append(replace_in_string(dialogue, "John Doe")) #Character goes here
-        options = story_choices[i]["options"]
-        if len(options) == 3:
-            three_choices(root, replace_in_string(options['option1']['text'],"John Doe"), replace_in_string(options['option2']['text'],"John Doe"), replace_in_string(options['option3']['text'],"John Doe"))
-        if len(options) == 2:
-            two_choices(root, replace_in_string(options['option1']['text'],"John Doe"), replace_in_string(options['option2']['text'],"John Doe"))
 
-def show_response(root):
-    #Check of er een respons is op basis van keuze van gebruiker
-    #Geen response betekend story_next_moment(root) aanroepen
-    #Als er een respons is moet de respons laten zien
-    #Vervolgens moet hij story_next_moment(root) aanroepen voor volgende dialog
+    progress_story(root, story_choices, 0)
 
 
+def progress_story(root, story_choices, choice_index):
+    if choice_index >= len(story_choices):
+        return
+
+    choice_data = story_choices[choice_index]
+    dialogue = replace_in_string(" ".join(choice_data['dialogue']), "John Doe")
+    options = choice_data['options']
+    num_choices = len(options)
+
+    if num_choices == 2:
+        two_choices(root, options['option1']['text'], options['option2']['text'], dialogue, story_choices, choice_index)
+    elif num_choices == 3:
+        three_choices(root, options['option1']['text'], options['option2']['text'], options['option3']['text'],
+                      dialogue, story_choices, choice_index)
 
 
+# Hier komen de responses
+def no_choice(root, response, story_choices, choice_index):
+    for widget in root.winfo_children():
+        widget.destroy()
 
-                options['option2']['text']
-            print(f"option 1: {options['option1']['text']}")
-            print(f"option 2: {options['option2']['text']}")
+    dialogue_label = Label(root, text=response, bg="red", font=('Helvetica', 12))
+    dialogue_label.place(relx=0.4, rely=0.85)
 
-            if len(options) == 3:
-                print(f"option 3: {options['option3']['text']}")
+    next_button = Button(root, text="Next", padx=50, pady=20, bg="green",
+                         command=lambda: progress_story(root, story_choices, choice_index + 1))
+    next_button.place(relx=0.4, rely=0.7)
 
-            choice = input("make your choice: ")
-
-
-
-            elif options[f'option{choice}']['response']:
-                for responses in options[f'option{choice}']['response']:
-                    print(responses)
+    print(response)
 
 
+def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index):
+    for widget in root.winfo_children():
+        widget.destroy()
+
+    dialogue_label = Label(root, text=dialogue, bg="red", font=('Helvetica', 12))
+    dialogue_label.place(relx=0.4, rely=0.85)
+
+    choice_1_btn = Button(root, text=choice1_text, padx=150, pady=50, bg="blue",
+                          command=lambda: handle_choice(root, story_choices, choice_index, 'option1'))
+    choice_2_btn = Button(root, text=choice2_text, padx=150, pady=50, bg="blue",
+                          command=lambda: handle_choice(root, story_choices, choice_index, 'option2'))
+
+    choice_1_btn.place(relx=0.1, rely=0.125)
+    choice_2_btn.place(relx=0.6, rely=0.125)
+
+
+def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, story_choices, choice_index):
+    for widget in root.winfo_children():
+        widget.destroy()
+
+    dialogue_label = Label(root, text=dialogue, bg="red", font=('Helvetica', 12))
+    dialogue_label.place(relx=0.4, rely=0.85)
+
+    choice_1_btn = Button(root, text=choice1_text, padx=125, pady=50, bg="blue",
+                          command=lambda: handle_choice(root, story_choices, choice_index, 'option1'))
+    choice_2_btn = Button(root, text=choice2_text, padx=125, pady=50, bg="blue",
+                          command=lambda: handle_choice(root, story_choices, choice_index, 'option2'))
+    choice_3_btn = Button(root, text=choice3_text, padx=125, pady=50, bg="blue",
+                          command=lambda: handle_choice(root, story_choices, choice_index, 'option3'))
+
+    choice_1_btn.place(relx=0.075, rely=0.125)
+    choice_2_btn.place(relx=0.675, rely=0.125)
+    choice_3_btn.place(relx=0.375, rely=0.125)
+
+
+def handle_choice(root, story_choices, choice_index, selected_option_key):
+    options = story_choices[choice_index]['options']
+    selected_option = options[selected_option_key]
+
+    if selected_option['response']:
+        print("Displaying response...")
+        no_choice(root, selected_option['response'][0], story_choices,
+                  choice_index)
+    elif selected_option['battle']:
+        print("Start battle here")
+
+        progress_story(root, story_choices, choice_index + 1)
+    else:
+        progress_story(root, story_choices, choice_index + 1)
+
+
+root = Tk()
+root.geometry("800x600")
+run_story(root, 1)
+root.mainloop()
