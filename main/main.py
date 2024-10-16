@@ -5,9 +5,9 @@ def go_to_settings(root, fontsize):
     import settings_functions
     settings_functions.create_settings_menu(root, fontsize)
 
-def go_to_story_selection(root):
+def go_to_story_selection(root, fontsize):
     import choose_story
-    choose_story.create_story_menu(root)
+    choose_story.choose_story_menu(root, fontsize)
 
 def close_application(root, fontsize,):
     with open('user_app_preferences.txt', 'w') as file:
