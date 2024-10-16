@@ -1,5 +1,6 @@
 from tkinter import *
 from music import *
+from PIL import Image, ImageTk
 
 def placeholder():
     pass
@@ -16,6 +17,20 @@ def close_application(root):
     root.destroy()
 
 
+def resize_background(image_path, window_width, window_height):
+    image = Image.open(image_path)
+    img_width, img_height = image.size
+
+    aspect_ratio = img_width / img_height
+    if window_width / window_height > aspect_ratio:
+        new_height = window_height
+        new_width = int(new_height * aspect_ratio)
+    else:
+        new_width = window_width
+        new_height = int(new_width / aspect_ratio)
+    resized_image = image.resize((new_width, new_height), Image.LANCZOS)
+    return ImageTk.PhotoImage(resized_image)
+
 def user_app_preferences(filepath):
     with open(filepath, "r") as file:
         line = file.read().strip()
@@ -30,7 +45,16 @@ def main_menu(root, fontsize):
 
     root.title("Joep's Adventures in Wonderland")
 
-    button_frame = Frame(root)
+    window_width = root.winfo_screenwidth()
+    window_height = root.winfo_screenheight()
+
+    background_image1 = resize_background("./Images/lord_background.png", window_width, window_height)
+
+    background_label = Label(root, image=background_image1)
+    background_label.image = background_image1
+    background_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+    button_frame = Frame(root, bg='#525d3c')
     button_frame.pack(side="right", padx=10, pady=20)
 
     welcome_label = Label(button_frame, text="Welcome to Joep's Adventures!", font=('Arial', fontsize))
@@ -40,15 +64,9 @@ def main_menu(root, fontsize):
     button_settings_menu = Button(button_frame, text="Settings", height=8, width=50, font=('Arial', fontsize), command=lambda: go_to_settings(root, fontsize))
     button_quit_game = Button(button_frame, text="Quit", height=8, width=50, font=('Arial', fontsize), command=lambda: close_application(root))
 
-    background_image1 = PhotoImage(file="./Images/start_screen.jpg")
-    background_image = Label(root, image=background_image1)
-    background_image.image = background_image1
-    background_image.pack(fill="both", expand=True)
-
     button_start_game.pack(pady=20)
     button_settings_menu.pack(pady=20)
     button_quit_game.pack(pady=20)
-
 
 
 def main():
