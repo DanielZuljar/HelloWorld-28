@@ -22,7 +22,7 @@ def run_story1():
 
         if options[f'option{choice}']['battle']:
             print()
-            # Do battle thing
+            # Do battle thingy
 
         elif options[f'option{choice}']['response']:
             for responses in options[f'option{choice}']['response']:
@@ -30,3 +30,12 @@ def run_story1():
 
 
 run_story1()
+
+json_data = get_json_data()
+weapons = json_data['weapons']
+characters = json_data['characters']
+test_character = characters[0]
+
+def battle_system(character):
+
+

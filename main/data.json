@@ -96,11 +96,11 @@
       }
     }
   ],
-  "enemies" : [
+  "enemies": [
     {
       "id": 1,
       "name": "Nazgûl",
-      "description": "" ,
+      "description": "",
       "species": "Servant",
       "stats": {
         "health": 20,
@@ -246,6 +246,8 @@
           ]
         }
       ]
-    }
+    },
+    "story_2": {},
+    "story_3": {}
   }
 }
