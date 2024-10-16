@@ -7,6 +7,7 @@ data_file = 'data.json'
 
 selected_character = get_json_data('data.json')['characters'][0]
 
+# variabele naam heeft een typefout
 story_numberr = 'story_3'
 
 
