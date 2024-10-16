@@ -12,7 +12,6 @@ def volume_update(volume):
 
 def update_settings_save(fontsize, volume):
     with open('user_app_preferences.txt', 'w') as file:
-        print(volume, fontsize )
         file.write(F'{fontsize}::{volume}')
 
 def get_volume():
@@ -40,7 +39,6 @@ def create_settings_menu(root, fontsize):
     volume_slider.set(volume)
     volume_slider.pack(pady=10)
 
-    # Font size settings
     font_label = Label(root, text="Font Size")
     font_label.pack(pady=10)
 
@@ -50,6 +48,9 @@ def create_settings_menu(root, fontsize):
 
     sample_text = Label(root, text="This is the current font size.", font=("Arial", fontsize))
     sample_text.pack(pady=20)
+
+    admin_setting = Label(root, text="Enable admin setting", font=("Arial", fontsize))
+    admin_setting.pack(pady=10)
 
     return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize), command=lambda: return_to_main_menu(root, font_slider.get(), volume_slider.get()))
     return_button.place(x=0, y=0)
