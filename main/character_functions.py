@@ -84,8 +84,6 @@ def choose_character(root, story_id, character):
     pass
 
 
-
-
 def make_new_character():
     #user_choice, name, species, skill, icon
     pass

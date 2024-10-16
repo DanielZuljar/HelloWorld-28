@@ -1,9 +1,6 @@
 from tkinter import *
 from music import *
 
-def placeholder():
-    pass
-
 def go_to_settings(root, fontsize):
     import settings_functions
     settings_functions.create_settings_menu(root, fontsize)
@@ -14,7 +11,6 @@ def go_to_story_selection(root, fontsize):
 
 def close_application(root):
     root.destroy()
-
 
 def user_app_preferences(filepath):
     with open(filepath, "r") as file:
@@ -48,7 +44,6 @@ def main_menu(root, fontsize):
     button_start_game.pack(pady=20)
     button_settings_menu.pack(pady=20)
     button_quit_game.pack(pady=20)
-
 
 
 def main():
