@@ -1,5 +1,7 @@
 from tkinter import *
 
+def placeholder():
+    pass
 
 def go_to_settings(root, fontsize):
     import settings_functions
