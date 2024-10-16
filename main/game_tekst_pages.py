@@ -1,7 +1,14 @@
 import json
 from tkinter import *
-from save_file_function import *
-from data import *
+
+
+def get_json_data(file_name):
+    with open(file_name, 'r') as file:
+        return json.load(file)
+
+
+def replace_in_string(dialogue, name):
+    return dialogue.replace("[Character]", name)
 
 
 def run_story(root, story_number):
@@ -17,7 +24,7 @@ def progress_story(root, story_choices, choice_index):
         return
 
     choice_data = story_choices[choice_index]
-    dialogue = replace_in_string(" \n".join(choice_data['dialogue']), "John Doe")
+    dialogue = replace_in_string(" ".join(choice_data['dialogue']), "John Doe")
     options = choice_data['options']
     num_choices = len(options)
 
@@ -28,68 +35,54 @@ def progress_story(root, story_choices, choice_index):
                       dialogue, story_choices, choice_index)
 
 
-def create_dialogue_label(root, dialogue):
-    dialogue_frame = Frame(root, padx=10, pady=10)
-    dialogue_frame.place(relx=0.5, rely=0.75, relwidth=0.7, anchor='n')
-
-    dialogue_label = Label(dialogue_frame, text=dialogue, wraplength=2 * root.winfo_width(),
-                           font=('Helvetica', 14), justify=LEFT)
-    dialogue_label.pack(fill='both', expand=True)
-
-
 # Hier komen de responses
 def no_choice(root, response, story_choices, choice_index):
     for widget in root.winfo_children():
         widget.destroy()
 
-    button_frame = Frame(root)
-    button_frame.place(relx=0.5, rely=0.15, anchor='n')
+    dialogue_label = Label(root, text=response, bg="red", font=('Helvetica', 12))
+    dialogue_label.place(relx=0.4, rely=0.85)
 
-    next_button = Button(button_frame, text="Next", padx=50, pady=20,
+    next_button = Button(root, text="Next", padx=50, pady=20, bg="green",
                          command=lambda: progress_story(root, story_choices, choice_index + 1))
+    next_button.place(relx=0.4, rely=0.7)
 
-    next_button.pack()
-
-    create_dialogue_label(root, response)
+    print(response)
 
 
 def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index):
     for widget in root.winfo_children():
         widget.destroy()
 
-    choice_frame = Frame(root)
-    choice_frame.place(relx=0.5, rely=0.15, anchor='n')
+    dialogue_label = Label(root, text=dialogue, bg="red", font=('Helvetica', 12))
+    dialogue_label.place(relx=0.4, rely=0.85)
 
-    choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50, bg="blue",
+    choice_1_btn = Button(root, text=choice1_text, padx=150, pady=50, bg="blue",
                           command=lambda: handle_choice(root, story_choices, choice_index, 'option1'))
-    choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50, bg="blue",
+    choice_2_btn = Button(root, text=choice2_text, padx=150, pady=50, bg="blue",
                           command=lambda: handle_choice(root, story_choices, choice_index, 'option2'))
 
-    choice_1_btn.pack(side=LEFT, padx=10)
-    choice_2_btn.pack(side=LEFT, padx=10)
-
-    create_dialogue_label(root, dialogue)
+    choice_1_btn.place(relx=0.1, rely=0.125)
+    choice_2_btn.place(relx=0.6, rely=0.125)
 
 
 def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, story_choices, choice_index):
     for widget in root.winfo_children():
         widget.destroy()
 
-    choice_frame = Frame(root)
-    choice_frame.place(relx=0.5, rely=0.15, anchor='n')
+    dialogue_label = Label(root, text=dialogue, bg="red", font=('Helvetica', 12))
+    dialogue_label.place(relx=0.4, rely=0.85)
 
-    choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50, bg="blue",
+    choice_1_btn = Button(root, text=choice1_text, padx=125, pady=50, bg="blue",
                           command=lambda: handle_choice(root, story_choices, choice_index, 'option1'))
-    choice_2_btn = Button(choice_frame, text=choice2_text, padx=125, pady=50, bg="blue",
+    choice_2_btn = Button(root, text=choice2_text, padx=125, pady=50, bg="blue",
                           command=lambda: handle_choice(root, story_choices, choice_index, 'option2'))
-    choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50, bg="blue",
+    choice_3_btn = Button(root, text=choice3_text, padx=125, pady=50, bg="blue",
                           command=lambda: handle_choice(root, story_choices, choice_index, 'option3'))
 
-    choice_1_btn.pack(side=LEFT, padx=10)
-    choice_2_btn.pack(side=LEFT, padx=10)
-    choice_3_btn.pack(side=LEFT, padx=10)
-
-    create_dialogue_label(root, dialogue)
+    choice_1_btn.place(relx=0.075, rely=0.125)
+    choice_2_btn.place(relx=0.675, rely=0.125)
+    choice_3_btn.place(relx=0.375, rely=0.125)
 
 
 def handle_choice(root, story_choices, choice_index, selected_option_key):

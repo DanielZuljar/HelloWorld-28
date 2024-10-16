@@ -1,5 +1,6 @@
 from data import get_json_data
 
+
 def check_ending_based_on_choices(chosen_story):
     extracted_choices = []
     filename = "data.json"
@@ -11,6 +12,9 @@ def check_ending_based_on_choices(chosen_story):
         extracted_choices.append(choice_info)
     return extracted_choices
 
+def is_admin(hashed_password):
+    pass
+
 def add_texts_to_story(story_id):
     pass
 
@@ -18,7 +22,7 @@ def add_new_story():
     pass
 
 def main():
-    pass
+    print(check_ending_based_on_choices("story_1"))
 
 if __name__ == '__main__':
     main()

@@ -36,7 +36,7 @@ def main_menu(root, fontsize):
     welcome_label = Label(button_frame, text="Welcome to Joep's Adventures!", font=('Arial', fontsize))
     welcome_label.pack(pady=20)
 
-    button_start_game = Button(button_frame, text="Start Game", height=8, width=50, font=('Arial', fontsize), command=lambda: go_to_story_selection(root, fontsize))
+    button_start_game = Button(button_frame, text="Start Game",font=('Arial', fontsize), height=8, width=50, command=lambda: go_to_story_selection(root, fontsize))
     button_settings_menu = Button(button_frame, text="Settings", height=8, width=50, font=('Arial', fontsize), command=lambda: go_to_settings(root, fontsize))
     button_quit_game = Button(button_frame, text="Quit", height=8, width=50, font=('Arial', fontsize), command=lambda: close_application(root))
 
