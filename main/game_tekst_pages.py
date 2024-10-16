@@ -3,13 +3,23 @@ from tkinter import *
 from save_file_function import *
 from data import *
 
+selected_character = get_json_data('data.json')['characters'][0]
+
 
 def run_story(root, story_number):
+    saved_data = load(selected_character, story_number)
+    if saved_data is None:
+        saved_data = {}
+
     json_data = get_json_data("data.json")
-    story_data = json_data['story_data'][f'story_{story_number}']
+    story_data = json_data['story_data'][story_number]
     story_choices = story_data['choices']
 
-    progress_story(root, story_choices, 0)
+    starting_choice_index = saved_data.get("choice_moment_id", 0)
+    print(starting_choice_index)
+    print(saved_data)
+
+    progress_story(root, story_choices, starting_choice_index)
 
 
 def progress_story(root, story_choices, choice_index):
@@ -17,7 +27,7 @@ def progress_story(root, story_choices, choice_index):
         return
 
     choice_data = story_choices[choice_index]
-    dialogue = replace_in_string(" \n".join(choice_data['dialogue']), "John Doe")
+    dialogue = replace_in_string(" \n".join(choice_data['dialogue']), selected_character['name'])  # Replace placeholder
     options = choice_data['options']
     num_choices = len(options)
 
@@ -37,7 +47,6 @@ def create_dialogue_label(root, dialogue):
     dialogue_label.pack(fill='both', expand=True)
 
 
-# Hier komen de responses
 def no_choice(root, response, story_choices, choice_index):
     for widget in root.winfo_children():
         widget.destroy()
@@ -46,7 +55,7 @@ def no_choice(root, response, story_choices, choice_index):
     button_frame.place(relx=0.5, rely=0.15, anchor='n')
 
     next_button = Button(button_frame, text="Next", padx=50, pady=20,
-                         command=lambda: progress_story(root, story_choices, choice_index + 1))
+                         command=lambda: progress_story(root, story_choices, choice_index))
 
     next_button.pack()
 
@@ -61,9 +70,9 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
 
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50, bg="blue",
-                          command=lambda: handle_choice(root, story_choices, choice_index, 'option1'))
+                          command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1'))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50, bg="blue",
-                          command=lambda: handle_choice(root, story_choices, choice_index, 'option2'))
+                          command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2'))
 
     choice_1_btn.pack(side=LEFT, padx=10)
     choice_2_btn.pack(side=LEFT, padx=10)
@@ -79,11 +88,11 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
 
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50, bg="blue",
-                          command=lambda: handle_choice(root, story_choices, choice_index, 'option1'))
+                          command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1'))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=125, pady=50, bg="blue",
-                          command=lambda: handle_choice(root, story_choices, choice_index, 'option2'))
+                          command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2'))
     choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50, bg="blue",
-                          command=lambda: handle_choice(root, story_choices, choice_index, 'option3'))
+                          command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option3'))
 
     choice_1_btn.pack(side=LEFT, padx=10)
     choice_2_btn.pack(side=LEFT, padx=10)
@@ -96,19 +105,24 @@ def handle_choice(root, story_choices, choice_index, selected_option_key):
     options = story_choices[choice_index]['options']
     selected_option = options[selected_option_key]
 
+    new_save_data = {
+        "character": selected_character,
+        "inventory": [],
+        "current_story": "story_1",
+        "choice_moment_id": choice_index,
+        "choice_value": selected_option['decision_value']
+    }
+    update_save_file(new_save_data)
     if selected_option['response']:
-        print("Displaying response...")
-        no_choice(root, selected_option['response'][0], story_choices,
-                  choice_index)
+        no_choice(root, selected_option['response'][0], story_choices, choice_index)
     elif selected_option['battle']:
         print("Start battle here")
-
-        progress_story(root, story_choices, choice_index + 1)
+        progress_story(root, story_choices, choice_index)
     else:
-        progress_story(root, story_choices, choice_index + 1)
+        progress_story(root, story_choices, choice_index)
 
 
 root = Tk()
 root.geometry("800x600")
-run_story(root, 1)
+run_story(root, "story_1")  # Starts story 1
 root.mainloop()

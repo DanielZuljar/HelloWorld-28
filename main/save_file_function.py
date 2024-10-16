@@ -22,31 +22,26 @@ def load(character, story_number):
                 if save.get("current_story") == story_number and save.get("character"):
                     print(
                         f"Save found for story {story_number} with character: {save['character']}. Continuing with save.")
-                    return
+                    return save  # Return the found save data
 
-            print(f"No valid save for story {story_number}. Starting new save.")
-            start_new_save(character, story_number)
-        else:
-
-            print("No valid 'saves' key. Starting new save.")
-            start_new_save(character, story_number)
+        print(f"No valid save for story {story_number}. Starting new save.")
+        return start_new_save(character, story_number)  # Return new save data
     else:
         print("No save file found. Starting new save.")
-        start_new_save(character, story_number)
+        return start_new_save(character, story_number)  # Return new save data
 
 
 def start_new_save(character, story_number):
     data = get_json_data('data.json')
-    # deze format wordt gebruikt voor saves, Character is altijd een dict
     new_save_data = {
         "character": selected_character,
         "inventory": [],
         "current_story": story_number,
-        "choice_moment_id": 1,
+        "choice_moment_id": 0,  # Starting point for a new game
         "choice_value": 0
     }
-
-    update_save_file(new_save_data)
+    update_save_file(new_save_data)  # Save the new game state
+    return new_save_data
 
 
 # gebruik deze bij elke stap om save te update, geef een dict met format zoals in comment boven deze beschreven
