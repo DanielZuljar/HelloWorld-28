@@ -1,5 +1,6 @@
 from tkinter import *
 
+
 def go_to_settings(root):
     import settings_functions
     settings_functions.create_settings_menu(root)
@@ -10,6 +11,7 @@ def close_application(root):
 def main_menu(root):
     for widget in root.winfo_children():
         widget.destroy()
+    root.title("Joep's Adventures in Wonderland")
     button_frame = Frame(root)
     button_frame.pack(side="right", padx=120, pady=20)
 
@@ -27,7 +29,6 @@ def main_menu(root):
 
 def main():
     root = Tk()
-    root.title("Joep's Adventures in Wonderland")
     root.state("zoomed")
     main_menu(root)
     root.mainloop()
