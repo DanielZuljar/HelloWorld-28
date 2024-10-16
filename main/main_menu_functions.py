@@ -1,5 +1,14 @@
 from tkinter import Tk, Label, Button
 
+def settings_screen():
+    root = Tk()
+    root.title = "Settings"
+    root.geometry("1000x600")
+
+
+
+    root.mainloop()
+
 def warning():
     root = Tk()
     root.title("WARNING")
