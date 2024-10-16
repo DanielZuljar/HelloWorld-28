@@ -1,4 +1,5 @@
 from tkinter import *
+from music import *
 
 def placeholder():
     pass
@@ -57,7 +58,9 @@ def main():
     font_size, sound_settings = user_app_preferences('user_app_preferences.txt')
 
     main_menu(root, font_size)
+    play_main_menu_music()
     root.mainloop()
+
 
 
 if __name__ == "__main__":
