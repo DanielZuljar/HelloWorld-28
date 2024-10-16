@@ -1,13 +1,8 @@
 from tkinter import *
 
-def no_choice():
-    # create object
-    root = Tk()
-    root.title("game 2 choices")
-    root.state('zoomed')
-
+def no_choice(root):
     # create Buttons
-    next_promt = Button(root, text="Menu", padx=25, pady=10, bd=10)
+    next_promt = Button(root, text="Next", padx=25, pady=10, bd=10)
     menu = Button(root, text="Menu", padx=25, pady=10, bd=10)
 
     # create label
@@ -22,15 +17,7 @@ def no_choice():
     your_character.place(relx=0.1, rely=0.075)
     dialogue.place(relx=0.4, rely=0.85)
 
-    # Execute tkinter
-    root.mainloop()
-
-def two_choices():
-    # create object
-    root = Tk()
-    root.title("game 2 choices")
-    root.state('zoomed')
-
+def two_choices(root):
     # create Buttons
     choice_1 = Button(root, text = "Choice 1", padx = 150, pady = 250, bg = "blue")
     choice_2 = Button(root, text = "Choice 2", padx = 150, pady = 250, bg = "blue")
@@ -49,16 +36,8 @@ def two_choices():
     your_character.place(relx=0.1, rely=0.075)
     dialogue.place(relx = 0.4, rely = 0.85)
 
-    # Execute tkinter
-    root.mainloop()
-
-def three_choices():
-    # create object
-    root = Tk()
-    root.title("game 2 choices")
-    root.state('zoomed')
-
-    # create Buttons
+def three_choices(root):
+# create Buttons
     choice_1 = Button(root, text = "Choice 1", padx = 125, pady = 250, bg = "blue")
     choice_2 = Button(root, text = "Choice 2", padx = 125, pady = 250, bg = "blue")
     choice_3 = Button(root, text="Choice 2", padx=125, pady=250, bg="blue")
@@ -77,6 +56,3 @@ def three_choices():
     # place labels
     your_character.place(relx=0.1, rely=0.075)
     dialogue.place(relx = 0.4, rely = 0.85)
-
-    # Execute tkinter
-    root.mainloop()
