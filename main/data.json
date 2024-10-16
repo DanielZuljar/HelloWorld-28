@@ -3,9 +3,8 @@
     {
       "id": 1,
       "name": "Sting",
-      "description": "The sword used by our favorite protaganist Bilbo Baggings.",
+      "description": "The sword used by our favorite protaganist; Bilbo Baggings.",
       "type": "sword",
-      "magic_bonus": -1,
       "melee_bonus": 3,
       "ranged_bonus": -2
     },
@@ -14,16 +13,14 @@
       "name": "Longbow",
       "description": "The bow used by most elves.",
       "type": "bow",
-      "magic_bonus": -2,
       "melee_bonus": 2,
       "ranged_bonus": 5
     },
     {
       "id": 3,
       "name": "Gandalfs Staff",
-      "description": "The most iconic staff known to mankind.",
+      "description": "You shall not pass! The most iconic staff known to man.",
       "type": "staff",
-      "magic_bonus": 5,
       "melee_bonus": -3,
       "ranged_bonus": 1
     },
@@ -31,7 +28,6 @@
       "id": 4,
       "name": "",
       "type": "staff",
-      "magic_bonus": 0,
       "melee_bonus": 0,
       "ranged_bonus": 0
     },
@@ -39,7 +35,6 @@
       "id": 5,
       "name": "",
       "type": "sword",
-      "magic_bonus": 0,
       "melee_bonus": 0,
       "ranged_bonus": 0
     }
@@ -51,11 +46,9 @@
       "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
       "species": "Hobbit",
       "stats": {
-        "health_points": 15,
-        "armor": 3,
-        "magic_damage": 0,
-        "melee_damage": 5,
-        "ranged_damage": 2
+        "health_points": 18,
+        "attack": 12,
+        "defense": 12
       }
     },
     {
@@ -64,11 +57,9 @@
       "description": "A wise and powerful wizard, known for his renowned knowledge of ancient lore and magical fireworks.",
       "species": "Istari",
       "stats": {
-        "health_points": 20,
-        "armor": 4,
-        "magic_damage": 10,
-        "melee_damage": 3,
-        "ranged_damage": 5
+        "health": 20,
+        "attack": 13,
+        "defense": 10
       }
     },
     {
@@ -77,11 +68,9 @@
       "description": "My precious... Also known as Gollum, Smeagol is a hobbit who has been corrupted by the ring of power for eternity.",
       "species": "Hobbit",
       "stats": {
-        "health_points": 12,
-        "armor": 5,
-        "magic_damage": 0,
-        "melee_damage": 10,
-        "ranged_damage": 2
+        "health": 12,
+        "attack": 15,
+        "defense": 9
       }
     },
     {
@@ -90,11 +79,9 @@
       "description": "A skilled Elven warrior from the Woodland Realm, known for his grace, agility, and keen archery skills.",
       "species": "Elf",
       "stats": {
-        "health_points": 15,
-        "armor": 3,
-        "magic_damage": 0,
-        "melee_damage": 5,
-        "ranged_damage": 2
+        "health": 15,
+        "attack": 13,
+        "defense": 11
       }
     },
     {
@@ -103,11 +90,44 @@
       "description": "The mighty dwarf! Full of courage, built like a powerhouse, nobody gets in his way!",
       "species": "Dwarf",
       "stats": {
-        "health_points": 15,
-        "armor": 3,
-        "magic_damage": 0,
-        "melee_damage": 5,
-        "ranged_damage": 2
+        "health": 17,
+        "attack": 10,
+        "defense": 15
+      }
+    }
+  ],
+  "enemies" : [
+    {
+      "id": 1,
+      "name": "Nazgûl",
+      "description": "" ,
+      "species": "Servant",
+      "stats": {
+        "health": 20,
+        "attack": 12,
+        "defense": 10
+      }
+    },
+    {
+      "id": 2,
+      "name": "Saruman",
+      "description": "",
+      "species": "Ainur",
+      "stats": {
+        "health": 20,
+        "attack": 13,
+        "defense": 10
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cave Troll",
+      "description": "",
+      "species": "Troll",
+      "stats": {
+        "health": 17,
+        "attack": 7,
+        "defense": 8
       }
     }
   ],
