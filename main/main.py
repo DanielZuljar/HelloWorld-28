@@ -1,8 +1,8 @@
 from tkinter import *
+import settings_functions
 
-
-def go_to_settings():
-    pass
+def go_to_settings(root):
+    settings_functions.create_settings_menu(root)
 
 def close_application(root):
     root.destroy()
@@ -14,16 +14,16 @@ def main_menu(root):
     button_frame.pack(side="right", padx=120, pady=20)
 
     button_start_game = Button(button_frame, text="Start Game", height=8, width=50)
-    button_settings_menu = Button(button_frame, text="Settings", height=8, width=50)
+    button_settings_menu = Button(button_frame, text="Settings", height=8, width=50, command=lambda: go_to_settings(root))
     button_quit_game = Button(button_frame, text="Quit", height=8, width=50, command=lambda: close_application(root))
-
-    button_start_game.pack(pady=30)
-    button_settings_menu.pack(pady=30)
-    button_quit_game.pack(pady=30)
 
     background_image1 = PhotoImage(file="./Images/start_screen.jpg")
     background_image = Label(root, image=background_image1)
     background_image.pack(fill="both", expand=True)
+
+    button_start_game.pack(pady=30)
+    button_settings_menu.pack(pady=30)
+    button_quit_game.pack(pady=30)
 
 def main():
     root = Tk()
