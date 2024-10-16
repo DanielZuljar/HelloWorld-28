@@ -119,11 +119,13 @@
           "options": {
             "option1": {
               "battle": false,
+              "decision_value": 1,
               "text": "What is this great danger?",
               "response": ""
             },
             "option2": {
               "battle": false,
+              "decision_value": 1,
               "text": "long time no see",
               "response": [
                 "Elrond: there is no time for that"
@@ -140,11 +142,13 @@
           "options": {
             "option1": {
               "battle": false,
+              "decision_value": 1,
               "text": "So what is the plan.",
               "response": ""
             },
             "option2": {
               "battle": false,
+              "decision_value": 1,
               "text": "Calm down Elrond.",
               "response": [
                 "Elrond: Indeed there is no time for that."
@@ -164,6 +168,7 @@
           "options": {
             "option1": {
               "battle": false,
+              "decision_value": 1,
               "text": "I choose the sword.",
               "response": [
                 "excellent choice"
@@ -171,12 +176,14 @@
             },
             "option2": {
               "battle": false,
+              "decision_value": 1,
               "text": "I choose the bow.",
               "response": [
                 "excellent choice"
               ]
             },
             "option3": {
+              "decision_value": 1,
               "text": "I choose the staff.",
               "response": [
                 "excellent choice"
@@ -194,6 +201,7 @@
           "options": {
             "option1": {
               "battle": true,
+              "decision_value": 1,
               "text": "Yes",
               "response": "",
               "win_response": [
@@ -206,6 +214,7 @@
             },
             "option2": {
               "text": "No",
+              "decision_value": 1,
               "response": [
                 "You were spotted by the Nazgul and were taken."
               ]
