@@ -9,8 +9,6 @@ def go_to_story_selection(root):
     import choose_story
     choose_story.create_story_menu(root)
 
-def close_application(root):
-
 def close_application(root, fontsize,):
     with open('user_app_preferences.txt', 'w') as file:
         file.write(F'{fontsize}::50') #basevolume van 50 aangezien we er nog niet aan zijn begonnen
