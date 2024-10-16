@@ -111,103 +111,112 @@
       }
     }
   ],
-  "story_data": [
-    {
-      "story_1": [
+  "story_data": {
+    "story_1": {
+      "choices": [
         {
-          "choices": [
-            {
-              "id": 1,
-              "option1": {
-                "battle": false,
-                "text": "What is this great danger?"
-              },
-              "option2": {
-                "battle": false,
-                "text": "long time no see",
-                "response": [
-                  "Elrond: there is no time for that"
-                ]
-              },
-              "dialogue": [
-                "{selected character} is on a mysterious and deadly mission for the elves of Rivendell.",
-                "Elrond: Greetings {selected character}, the timing could not be better. Rivendell is in great danger and needs your help."
-              ]
+          "id": 1,
+          "options": {
+            "option1": {
+              "battle": false,
+              "text": "What is this great danger?",
+              "response": ""
             },
-            {
-              "id": 2,
-              "option1": {
-                "battle": false,
-                "text": "So what is the plan."
-              },
-              "option2": {
-                "battle": false,
-                "text": "Calm down Elrond.",
-                "response": [
-                  "Elrond: Indeed there is no time for that."
-                ]
-              },
-              "dialogue": [
-                "Elrond: This great danger I was talking about... They are the Nazgûl.",
-                "Elrond: The Nazgûl are former ring bearers and now slaves of Sauron. ",
-                "Elrond: They believe that the ring of power is in Rivendell.",
-                "Elrond: If that stupid hobbit just did not put on that ring",
-                "Elrond: even better, why did he show up anyway."
-              ]
-            },
-            {
-              "id": 3,
-              "option1": {
-                "battle": false,
-                "text": "I choose the sword.",
-                "response": [
-                  "excellent choice"
-                ]
-              },
-              "option2": {
-                "battle": false,
-                "text": "I choose the bow.",
-                "response": [
-                  "excellent choice"
-                ]
-              },
-              "option3": {
-                "text": "I choose the staff.",
-                "response": [
-                  "excellent choice"
-                ]
-              },
-              "dialogue": [
-                "Elrond: You need to lure them away from Rivendell.",
-                "Elrond: So... it is suicide.",
-                "Elrond: But do not worry you can take a few Items with you. First a weapon."
-              ]
-            },
-            {
-              "id": 4,
-              "option1": {
-                "battle": true,
-                "text": "Yes",
-                "win_response": [
-                  "you tell everything to Erlond everything and that you managed to win thanks to {item}",
-                  "Erlond: Good to see that you made it back in one piece. Thank you so much. Rivendell in debt to you."
-                ],
-                "lose_response": [
-                  "You lost the fight and were taken by the Nazgul"
-                ]
-              },
-              "option2": {
-                "text": "No",
-                "response": "You were spotted by the Nazgul and were taken."
-              },
-              "dialogue": [
-                "Elrond: good luck with the mission",
-                "you spotted the Nazgûl do you want to fight?"
+            "option2": {
+              "battle": false,
+              "text": "long time no see",
+              "response": [
+                "Elrond: there is no time for that"
               ]
             }
+          },
+          "dialogue": [
+            "{selected character} is on a mysterious and deadly mission for the elves of Rivendell.",
+            "Elrond: Greetings {selected character}, the timing could not be better. Rivendell is in great danger and needs your help."
+          ]
+        },
+        {
+          "id": 2,
+          "options": {
+            "option1": {
+              "battle": false,
+              "text": "So what is the plan.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "text": "Calm down Elrond.",
+              "response": [
+                "Elrond: Indeed there is no time for that."
+              ]
+            }
+          },
+          "dialogue": [
+            "Elrond: This great danger I was talking about... They are the Nazgûl.",
+            "Elrond: The Nazgûl are former ring bearers and now slaves of Sauron. ",
+            "Elrond: They believe that the ring of power is in Rivendell.",
+            "Elrond: If that stupid hobbit just did not put on that ring",
+            "Elrond: even better, why did he show up anyway."
+          ]
+        },
+        {
+          "id": 3,
+          "options": {
+            "option1": {
+              "battle": false,
+              "text": "I choose the sword.",
+              "response": [
+                "excellent choice"
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "text": "I choose the bow.",
+              "response": [
+                "excellent choice"
+              ]
+            },
+            "option3": {
+              "text": "I choose the staff.",
+              "response": [
+                "excellent choice"
+              ]
+            }
+          },
+          "dialogue": [
+            "Elrond: You need to lure them away from Rivendell.",
+            "Elrond: So... it is suicide.",
+            "Elrond: But do not worry you can take a few Items with you. First a weapon."
+          ]
+        },
+        {
+          "id": 4,
+          "options": {
+            "option1": {
+              "battle": true,
+              "text": "Yes",
+              "response": "",
+              "win_response": [
+                "you tell everything to Erlond everything and that you managed to win thanks to {item}",
+                "Erlond: Good to see that you made it back in one piece. Thank you so much. Rivendell in debt to you."
+              ],
+              "lose_response": [
+                "You lost the fight and were taken by the Nazgul"
+              ]
+            },
+            "option2": {
+              "text": "No",
+              "response": [
+                "You were spotted by the Nazgul and were taken."
+              ]
+            }
+          },
+          "dialogue": [
+            "Elrond: good luck with the mission",
+            "you spotted the Nazgûl do you want to fight?"
           ]
         }
       ]
     }
-  ]
+  }
 }

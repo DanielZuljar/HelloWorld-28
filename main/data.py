@@ -15,5 +15,7 @@ def replace_in_string(string, replacement):
 
     elif "{item}" in string:
         new_string = string.replace("{item}", replacement)
+    else:
+        new_string = string
 
     return new_string

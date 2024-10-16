@@ -1,5 +1,7 @@
 from tkinter import Tk, Label, Button
 
+
+
 def warning():
     root = Tk()
     root.title("WARNING")
