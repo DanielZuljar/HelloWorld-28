@@ -1,7 +1,7 @@
 from tkinter import *
-import settings_functions
 
 def go_to_settings(root):
+    import settings_functions
     settings_functions.create_settings_menu(root)
 
 def close_application(root):
