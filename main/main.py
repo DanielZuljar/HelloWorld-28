@@ -1,6 +1,5 @@
 from tkinter import *
 
-
 def go_to_settings(root):
     import settings_functions
     settings_functions.create_settings_menu(root)
