@@ -5,6 +5,11 @@ def go_to_settings(root, fontsize):
     import settings_functions
     settings_functions.create_settings_menu(root, fontsize)
 
+def go_to_story_selection(root):
+    import choose_story
+    choose_story.create_story_menu(root)
+
+def close_application(root):
 
 def close_application(root, fontsize,):
     with open('user_app_preferences.txt', 'w') as file:
@@ -28,7 +33,7 @@ def main_menu(root, fontsize):
     button_frame = Frame(root)
     button_frame.pack(side="right", padx=10, pady=20)
 
-    button_start_game = Button(button_frame, text="Start Game", height=8, width=50, font=('Arial', fontsize), command=lambda: print("Start Game Clicked"))
+    button_start_game = Button(button_frame, text="Start Game", height=8, width=50, font=('Arial', fontsize), command=lambda: go_to_story_selection(root, fontsize))
     button_settings_menu = Button(button_frame, text="Settings", height=8, width=50, font=('Arial', fontsize), command=lambda: go_to_settings(root, fontsize))
     button_quit_game = Button(button_frame, text="Quit", height=8, width=50, font=('Arial', fontsize), command=lambda: close_application(root, fontsize))
 

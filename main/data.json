@@ -96,11 +96,11 @@
       }
     }
   ],
-  "enemies" : [
+  "enemies": [
     {
       "id": 1,
       "name": "Nazgûl",
-      "description": "" ,
+      "description": "",
       "species": "Servant",
       "stats": {
         "health": 20,
@@ -246,6 +246,223 @@
           ]
         }
       ]
-    }
+    },
+    "story_2": {
+      "choices": [
+        {
+          "id": 1,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Examine the surroundings for danger.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to move quietly through the woods.",
+              "response": [
+                "You begin to move carefully, every step deliberate."
+              ]
+            }
+          },
+          "dialogue": [
+            "{selected character} finds themselves in the dark and twisted forest of Mirkwood. The thick canopy above blocks out the sun, making it difficult to see the path ahead.",
+            "A rustling sound nearby puts you on edge as you realize this place is crawling with dangers."
+          ]
+        },
+        {
+          "id": 2,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Head toward the distant light.",
+              "response": [
+                "You walk toward a faint glow ahead, hoping it’s a way out."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay and try to find a defensible position.",
+              "response": [
+                "You look for shelter, realizing it might be safer to remain hidden for now."
+              ]
+            }
+          },
+          "dialogue": [
+            "The light from the distance seems inviting, but every step you take in Mirkwood feels like it could lead you deeper into its web of danger.",
+            "You notice strange movements in the shadows—there could be reclusive creatures lurking nearby."
+          ]
+        },
+        {
+          "id": 3,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Call out for help.",
+              "response": [
+                "You call out, hoping someone might hear you."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Keep moving silently.",
+              "response": [
+                "You remain quiet, slipping through the trees with caution."
+              ]
+            }
+          },
+          "dialogue": [
+            "You feel a growing sense of dread. The silence is suffocating, broken only by your own breathing.",
+            "Suddenly, you hear voices in the distance. They seem elven. Could it be someone familiar?"
+          ]
+        },
+        {
+          "id": 4,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Approach the voices carefully.",
+              "response": [
+                "You approach cautiously and see two figures—Legolas and Tauriel."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay hidden and observe.",
+              "response": [
+                "You remain hidden, watching the elves from afar."
+              ]
+            }
+          },
+          "dialogue": [
+            "As you move toward the voices, you recognize them as elves. One of them is Legolas, and with him is Tauriel, both appearing on high alert.",
+            "Legolas: 'Stay sharp, Tauriel. The spiders are close.'"
+          ]
+        },
+        {
+          "id": 5,
+          "options": {
+            "option1": {
+              "battle": true,
+              "decision_value": 1,
+              "text": "Reveal yourself and ask for help.",
+              "response": [
+                "Legolas and Tauriel quickly turn to you, surprised but not hostile."
+              ],
+              "win_response": [
+                "Legolas: 'You're lucky we found you. This forest is dangerous.'",
+                "Tauriel: 'The spiders are hunting tonight. We need to move quickly.'"
+              ],
+              "lose_response": [
+                "Before you can speak, giant spiders descend from the trees and overwhelm you."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay hidden.",
+              "response": [
+                "You stay hidden, but the spiders are drawing nearer. You might not be able to avoid them for long."
+              ]
+            }
+          },
+          "dialogue": [
+            "Legolas and Tauriel seem focused on something else—the threat of the spiders that lurk deeper within the forest.",
+            "Do you reveal yourself and ask for their aid, or continue hiding?"
+          ]
+        },
+        {
+          "id": 6,
+          "options": {
+            "option1": {
+              "battle": true,
+              "decision_value": 1,
+              "text": "Fight alongside Legolas and Tauriel.",
+              "response": [
+                "You draw your weapon and stand with the elves as the spiders attack."
+              ],
+              "win_response": [
+                "You manage to fight off the giant spiders with the help of Legolas and Tauriel.",
+                "Tauriel: 'You fought well. We must move swiftly to escape this place.'"
+              ],
+              "lose_response": [
+                "Despite your best efforts, the spiders overwhelm you, and you are caught in their web."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Run away and try to escape on your own.",
+              "response": [
+                "You turn and run, hoping to outrun the spiders. But the forest closes in around you."
+              ]
+            }
+          },
+          "dialogue": [
+            "The trees above shake as massive spiders descend. Legolas and Tauriel prepare for battle, but the odds are not in their favor.",
+            "Will you join the fight, or flee while you still have a chance?"
+          ]
+        },
+        {
+          "id": 7,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Follow Legolas and Tauriel to safety.",
+              "response": [
+                "You follow the elves, trusting their knowledge of Mirkwood."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to find your own way out.",
+              "response": [
+                "You decide to separate from the elves, hoping to find your own path out of Mirkwood."
+              ]
+            }
+          },
+          "dialogue": [
+            "After the battle, Legolas motions for you to follow.",
+            "Legolas: 'We know a way out of this cursed forest. Stay close if you want to survive.'"
+          ]
+        },
+        {
+          "id": 8,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Make it to Esgaroth safely.",
+              "response": [
+                "You and the elves reach the safety of Esgaroth, leaving the horrors of Mirkwood behind."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Get caught by spiders and become their prey.",
+              "response": [
+                "Unfortunately, the spiders catch up with you, and you are soon wrapped in their webs, never to be seen again."
+              ]
+            }
+          },
+          "dialogue": [
+            "After what feels like an eternity, the edge of Mirkwood comes into view, and beyond it, the shimmering waters of Long Lake and the town of Esgaroth.",
+            "But the forest still holds many dangers, and the spiders may still be on your trail."
+          ]
+        }
+      ]
+    },
+    "story_3": {}
   }
 }

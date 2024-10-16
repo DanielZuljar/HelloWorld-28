@@ -1,52 +1,78 @@
-import os.path
+import json
+import os
+from data import get_json_data
 
-def load():
-    file_exists = os.path.isfile('savegame_textgame_challangeweek.txt')  #kijk of .txt al bestaat
-    if file_exists:
-        file = open('savegame_textgame_challangeweek.txt', 'r')
-        level = file.read() #als .txt bestand een level heeft gaat hij hier daar naartoe
-        if level == '': #als het bestaat maar leeg is, begint hij bij level 1
-            Rivendel_L1()
-        file.close()
+save_file = 'user.json'
+data_file = 'data.json'
+
+selected_character = get_json_data('data.json')['characters'][0]
+
+story_numberr = 'story_3'
+
+
+# Load moet aangeroepen worden wanneer en verhaal gestart worden
+def load(character, story_number):
+    if os.path.isfile(save_file):
+        with open(save_file, 'r') as file:
+            save_data = json.load(file)
+
+        if "saves" in save_data and isinstance(save_data["saves"], list):
+            for save in save_data["saves"]:
+                if save.get("current_story") == story_number and save.get("character"):
+                    print(
+                        f"Save found for story {story_number} with character: {save['character']}. Continuing with save.")
+                    return
+
+            print(f"No valid save for story {story_number}. Starting new save.")
+            start_new_save(character, story_number)
+        else:
+
+            print("No valid 'saves' key. Starting new save.")
+            start_new_save(character, story_number)
     else:
-        level = 'Rivendel_L1'
+        print("No save file found. Starting new save.")
+        start_new_save(character, story_number)
 
-    level_picker(level)
 
-def save(s): #save function, 's' gebruikt omdat het kort is
-    file = open('savegame_textgame_challangeweek.txt', 'w')
-    file.write(s)
-    file.close()
+def start_new_save(character, story_number):
+    data = get_json_data('data.json')
+    # deze format wordt gebruikt voor saves, Character is altijd een dict
+    new_save_data = {
+        "character": selected_character,
+        "inventory": [],
+        "current_story": story_number,
+        "choice_moment_id": 1,
+        "choice_value": 0
+    }
 
-def level_picker(level): #stuurt je de goede kant op
-    if level == 'Rivendel_L1':
-        Rivendel_L1()
-    if level == 'Rivendel_L2':
-        Rivendel_L2()
-    if level == 'done':
-        done()
-    # hier de rest van de levels in zetten
+    update_save_file(new_save_data)
 
-def Rivendel_L1(): #level 1
-    s = 'Rivendel_L1'
-    save(s)
-    print(F'left right {s}')
-    directions = input()
-    if directions == 'left':
-        Rivendel_L2()
-    quit()
 
-def Rivendel_L2(): #level 2
-    s = 'Rivendel_L2'
-    save(s)
-    print(F'left right {s}')
-    directions = input()
-    if directions == 'left':
-        done()
+# gebruik deze bij elke stap om save te update, geef een dict met format zoals in comment boven deze beschreven
+def update_save_file(new_save_data):
+    if os.path.isfile(save_file):
+        with open(save_file, 'r') as file:
+            save_data = json.load(file)
+    else:
+        save_data = {"saves": []}
 
-def done(): #eind level voor test
-    s = 'done'
-    save(s)
-    print('you completed the game')
+    if "saves" not in save_data:
+        save_data["saves"] = []
 
-load() #alleen om te testen zonder main
+    story_found = False
+    for i, save in enumerate(save_data["saves"]):
+        if save["current_story"] == new_save_data["current_story"]:
+            save_data["saves"][i] = new_save_data
+            story_found = True
+            print(f"Updated save for {new_save_data['current_story']}")
+            break
+
+    if not story_found:
+        save_data["saves"].append(new_save_data)
+        print(f"Created new save for {new_save_data['current_story']}")
+
+    with open(save_file, 'w') as file:
+        json.dump(save_data, file, indent=4)
+
+
+load(selected_character, story_numberr)
