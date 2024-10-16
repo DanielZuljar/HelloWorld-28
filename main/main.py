@@ -1,6 +1,5 @@
 from tkinter import *
 
-
 def go_to_settings(root):
     import settings_functions
     settings_functions.create_settings_menu(root)
@@ -9,6 +8,7 @@ def close_application(root):
     root.destroy()
 
 def main_menu(root):
+    global background_image1
     for widget in root.winfo_children():
         widget.destroy()
     root.title("Joep's Adventures in Wonderland")
