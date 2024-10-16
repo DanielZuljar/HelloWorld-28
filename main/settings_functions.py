@@ -4,7 +4,7 @@ from main import main_menu
 volume_value_label = None
 sample_text = None
 
-
+#Update volume en update font size werken niet door nieuwe functie
 def update_volume(volume):
     volume_value = int(float(volume))
     volume_value_label.config(text=f"Volume: {volume_value}")
