@@ -25,7 +25,7 @@ def main():
     #Creeert het startscreen
     start_screen = tk.Tk()
     start_screen.title("Joep's adventures in wonderland")
-    # creeeren van buttons
+
     button_start_game = tk.Button(start_screen, text="Start Game")
     button_settings_menu = tk.Button(start_screen, text="Settings")
     button_quit_game = tk.Button(start_screen, text="Quit")
