@@ -21,6 +21,7 @@ def return_to_main_menu(root):
     main_menu(root)
 
 def create_settings_menu(root):
+    global volume_value_label, sample_text
     for widget in root.winfo_children():
         widget.destroy()
     root.title("Settings Menu")
