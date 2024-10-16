@@ -18,7 +18,7 @@ def run_story1():
         if len(options) == 3:
             print(f"option 3: {options['option3']['text']}")
 
-        choice = input("make your choice: ")
+        choice = input("Make your choice: ")
 
         if options[f'option{choice}']['battle']:
             print()

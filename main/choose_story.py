@@ -1,6 +1,8 @@
 from tkinter import *
 from PIL import Image, ImageTk
 
+from character_functions import create_choose_character_screen
+
 # Define your story IDs and titles
 story_ids = {
     'story_1': 'Adventure through Rivendell',
@@ -17,6 +19,9 @@ def open_new_page(root, story_id, fontsize):
     # New UI content
     new_label = Label(root, text=f"Your current selected story is... {story_ids[story_id]}", font=('Arial', fontsize))
     new_label.pack(pady=150)
+
+    continue_button = Button(root, text="Continue", command=lambda: create_choose_character_screen(root), font=('Arial', fontsize))
+    continue_button.pack(pady=10)
 
     # Add a button to go back to the main page
     back_button = Button(root, text="Back To All stories", command=lambda: choose_story_menu(root, fontsize), font=('Arial', fontsize))

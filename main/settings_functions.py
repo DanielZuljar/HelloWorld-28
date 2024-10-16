@@ -21,7 +21,7 @@ def create_settings_menu(root, fontsize):
     volume_slider = Scale(root, from_=0, to=100, orient='horizontal', command=lambda v: volume_value_label.config(text=f"Volume: {int(v)}"))
     volume_slider.set(50)
     volume_slider.pack(pady=10)
-
+    
     # Font size settings
     font_label = Label(root, text="Font Size")
     font_label.pack(pady=10)
@@ -33,5 +33,5 @@ def create_settings_menu(root, fontsize):
     sample_text = Label(root, text="This is the current font size.", font=("Arial", fontsize))
     sample_text.pack(pady=20)
 
-    return_button = Button(root, text="Return to main menu", font=('Arial', fontsize), command=lambda: return_to_main_menu(root, font_slider.get()))
+    return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize), command=lambda: return_to_main_menu(root, font_slider.get()))
     return_button.place(x=0, y=0)
