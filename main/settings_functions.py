@@ -41,4 +41,5 @@ sample_text.pack(pady=20)
 return_button = ttk.Button(root, text="Return to main menu", command=return_to_main_menu)
 return_button.place(x=0, y=0)
 
+root.state("zoomed")
 root.mainloop()
