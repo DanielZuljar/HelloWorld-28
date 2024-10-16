@@ -3,8 +3,8 @@ from tkinter import *
 
 
 def get_json_data(file_name):
-    with open(file_name, 'r') as f:
-        return json.load(f)
+    with open(file_name, 'r') as file:
+        return json.load(file)
 
 
 def replace_in_string(dialogue, name):

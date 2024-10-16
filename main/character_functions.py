@@ -1,6 +1,9 @@
 from data import get_json_data
 from tkinter import *
-from settings_functions import return_to_main_menu
+from main import main_menu
+
+def return_to_main_menu(root, fontsize):
+    main_menu(root, fontsize)
 
 def create_choose_character_screen(root):
     for widget in root.winfo_children():
@@ -23,7 +26,7 @@ def create_choose_character_screen(root):
     button_gimli.pack()
     button_custom_character.pack()
 
-    return_button = Button(root, text="Return to main menu", command=lambda: return_to_main_menu(root))
+    return_button = Button(root, text="Return to main menu", command=lambda: return_to_main_menu(root, fontsize)) #return knop werkt nog niet, moet nog gefixt worden.
     return_button.place(x=0, y=0)
 
 def choose_character():
