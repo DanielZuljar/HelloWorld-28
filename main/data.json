@@ -99,7 +99,7 @@
   "enemies": [
     {
       "id": 1,
-      "name": "Nazgûl",
+      "name": "Nazgul",
       "description": "",
       "species": "Servant",
       "stats": {
@@ -121,15 +121,26 @@
     },
     {
       "id": 3,
-      "name": "Cave Troll",
+      "name": "Bert-Jan",
       "description": "",
       "species": "Troll",
       "stats": {
-        "health": 17,
-        "attack": 7,
-        "defense": 8
+        "health": 25,
+        "attack": 12,
+        "defense": 14
       }
-    }
+    },
+     {
+      "id": 4,
+      "name": "spider",
+      "description": "",
+      "species": "spider",
+      "stats": {
+        "health": 10,
+        "attack": 18,
+        "defense": 4
+      }
+     }
   ],
   "story_data": {
     "story_1": {
@@ -221,6 +232,7 @@
           "options": {
             "option1": {
               "battle": true,
+              "enemies": ["nazgul"],
               "decision_value": 1,
               "text": "Yes",
               "response": "",
@@ -242,7 +254,7 @@
           },
           "dialogue": [
             "Elrond: good luck with the mission",
-            "you spotted the Nazgûl do you want to fight?"
+            "you spotted the Nazgul do you want to fight?"
           ]
         }
       ]
@@ -351,7 +363,7 @@
           "id": 5,
           "options": {
             "option1": {
-              "battle": true,
+              "battle": false,
               "decision_value": 1,
               "text": "Reveal yourself and ask for help.",
               "response": [
@@ -384,6 +396,7 @@
           "options": {
             "option1": {
               "battle": true,
+              "enemies": ["spider"],
               "decision_value": 1,
               "text": "Fight alongside Legolas and Tauriel.",
               "response": [
@@ -541,6 +554,7 @@
         "options": {
           "option1": {
             "battle": true,
+            "enemies": ["grima"],
             "decision_value": 1,
             "text": "Confront Gríma Wormtongue together.",
             "response": [
@@ -573,30 +587,31 @@
         "options": {
           "option1": {
             "battle": true,
+            "enemy": ["bert-jan"],
             "decision_value": 1,
-            "text": "Launch a surprise attack on Gríma.",
+            "text": "Launch a surprise attack on Bert-Jan.",
             "response": [
               "You and the Ents spring into action."
             ],
             "win_response": [
-              "Gríma is captured, and you gain the trust of the Ents.",
+              "Bert-Jan is captured, and you gain the trust of the Ents.",
               "Treebeard: 'You have proven your worth, young one.'"
             ],
             "lose_response": [
-              "The ambush fails, and Gríma escapes again."
+              "The ambush fails, and Bert-Jan escapes again."
             ]
           },
           "option2": {
             "battle": false,
             "decision_value": -1,
-            "text": "Try to reason with Gríma.",
+            "text": "Try to reason with Bert-Jan.",
             "response": [
               "You attempt diplomacy, but he mocks your efforts."
             ]
           }
         },
         "dialogue": [
-          "With Gríma nearby, the time for hesitation is over.",
+          "With Isengard nearby, the time for hesitation is over.",
           "Treebeard: 'The time for words has passed. We shall show him the power of the Ents!'"
         ]
       },
