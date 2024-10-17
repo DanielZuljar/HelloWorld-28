@@ -2,8 +2,8 @@ import json
 import os
 from data import get_json_data
 
-save_file = 'user.json'
-data_file = 'data.json'
+save_file = '../data_files/user.json'
+data_file = '../data_files/data.json'
 
 # variabele naam heeft een typefout
 story_numberr = 'story_3'
@@ -30,7 +30,7 @@ def load(character, story_number):
 
 
 def start_new_save(character, story_number):
-    data = get_json_data('data.json')
+    data = get_json_data('../data_files/data.json')
     print(data)
     print(data["characters"])
     character_dict = {}

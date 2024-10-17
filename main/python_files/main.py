@@ -49,7 +49,7 @@ def main_menu(root, fontsize):
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
 
-    background_image1 = resize_background("./Images/lord_background.png", window_width, window_height)
+    background_image1 = resize_background("../images/lord_background.png", window_width, window_height)
 
     background_label = Label(root, image=background_image1)
     background_label.image = background_image1
@@ -73,7 +73,7 @@ def main_menu(root, fontsize):
 def main():
     root = Tk()
     root.state("zoomed")
-    font_size, sound_settings = user_app_preferences('user_app_preferences.txt')
+    font_size, sound_settings = user_app_preferences('../data_files/user_app_preferences.txt')
     main_menu(root, font_size)
     play_main_menu_music()
     root.mainloop()

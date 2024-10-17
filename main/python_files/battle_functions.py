@@ -2,7 +2,7 @@ from data import get_json_data
 
 
 def read_hero_stats(chosen_character_name):
-    data_dict = get_json_data("data.json")
+    data_dict = get_json_data("../data_files/data.json")
     hero_dict = data_dict["characters"]
 
     for hero in hero_dict:
@@ -11,7 +11,7 @@ def read_hero_stats(chosen_character_name):
 
 
 def read_enemy_stats(enemy_name):
-    data_dict = get_json_data("data.json")
+    data_dict = get_json_data("../data_files/data.json")
     enemy_dict = data_dict["enemies"]
 
     for enemy in enemy_dict:

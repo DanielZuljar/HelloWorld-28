@@ -1,0 +1,55 @@
+{
+    "saves": [
+        {
+            "character": {
+                "id": 1,
+                "name": "Frodo Baggings",
+                "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+                "species": "Hobbit",
+                "stats": {
+                    "health_points": 18,
+                    "attack": 12,
+                    "defense": 12
+                }
+            },
+            "inventory": [],
+            "current_story": "story_1",
+            "choice_moment_id": 0,
+            "choice_value": 0
+        },
+        {
+            "character": {
+                "id": 1,
+                "name": "Frodo Baggings",
+                "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+                "species": "Hobbit",
+                "stats": {
+                    "health_points": 18,
+                    "attack": 12,
+                    "defense": 12
+                }
+            },
+            "inventory": [],
+            "current_story": "story_2",
+            "choice_moment_id": 7,
+            "choice_value": -1
+        },
+        {
+            "character": {
+                "id": 1,
+                "name": "Frodo Baggings",
+                "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+                "species": "Hobbit",
+                "stats": {
+                    "health_points": 18,
+                    "attack": 12,
+                    "defense": 12
+                }
+            },
+            "inventory": [],
+            "current_story": "story_3",
+            "choice_moment_id": 0,
+            "choice_value": 0
+        }
+    ]
+}

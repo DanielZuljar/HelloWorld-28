@@ -9,7 +9,7 @@ choice_value = 0
 
 
 def run_story(root, story_number, character):
-    json_data = get_json_data("data.json")
+    json_data = get_json_data("../data_files/data.json")
     character_dict = {}
     for data in json_data['characters']:
         if character == data['name']:

@@ -39,14 +39,14 @@ def choose_story_menu(root, fontsize):
 
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
-    background_image_choose_story = resize_background('./Images/background_image_2_blur.png', window_width, window_height)
+    background_image_choose_story = resize_background('../images/background_image_2_blur.png', window_width, window_height)
     background_image_blur = Label(root, image=background_image_choose_story)
     background_image_blur.image = background_image_choose_story
     background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
 
     # main_label = Label(root, text="Choose your adventure!", font=('Arial', fontsize), fg='white')
     # main_label.pack(pady=150)
-    adventure_text_image = Image.open("./Images/adventure_txt.png")
+    adventure_text_image = Image.open("../images/adventure_txt.png")
     adventure_text_resized_image = adventure_text_image.resize((600, 150))
     adventure_text_photo = ImageTk.PhotoImage(adventure_text_resized_image)
     adventure_text_label = Label(root, image=adventure_text_photo, bg='#b5a891')
@@ -64,7 +64,7 @@ def choose_story_menu(root, fontsize):
     story_1_text = Label(story_1_frame, text="Adventure through Rivendell", font=('Arial', fontsize), bg='gray')
     story_1_text.pack(side=TOP)
 
-    story_1_image = Image.open("./Images/Rivendell_-_The_Hobbit.PNG")
+    story_1_image = Image.open("../images/Rivendell_-_The_Hobbit.PNG")
     story_1_resized_image = story_1_image.resize((480, 196))
     story_1_clickable_to_progress_picture = ImageTk.PhotoImage(story_1_resized_image)
     button_story_1_pressable = Button(story_1_frame, image=story_1_clickable_to_progress_picture,
@@ -78,7 +78,7 @@ def choose_story_menu(root, fontsize):
     story_2_text = Label(story_2_frame, text="Adventure through Mirkwood", font=('Arial', fontsize), bg='gray')
     story_2_text.pack(side=TOP)
 
-    story_2_image = Image.open("./Images/lord+of+the+rings+places+mirkwood.png")
+    story_2_image = Image.open("../images/lord+of+the+rings+places+mirkwood.png")
     story_2_resized_image = story_2_image.resize((480, 196))
     story_2_clickable_to_progress_picture = ImageTk.PhotoImage(story_2_resized_image)
     button_story_2_pressable = Button(story_2_frame, image=story_2_clickable_to_progress_picture,
@@ -92,7 +92,7 @@ def choose_story_menu(root, fontsize):
     story_3_text = Label(story_3_frame, text="Adventure through Fangorn Forest", font=('Arial', fontsize), bg='gray')
     story_3_text.pack(side=TOP)
 
-    story_3_image = Image.open("./Images/TTTFangornForest.png")
+    story_3_image = Image.open("../images/TTTFangornForest.png")
     story_3_resized_image = story_3_image.resize((480, 196))
     story_3_clickable_to_progress_picture = ImageTk.PhotoImage(story_3_resized_image)
     button_story_3_pressable = Button(story_3_frame, image=story_3_clickable_to_progress_picture,

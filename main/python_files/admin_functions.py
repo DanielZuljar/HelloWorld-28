@@ -2,7 +2,7 @@ from data import get_json_data
 from tkinter import *
 
 def update_settings_save(fontsize, volume):
-    with open('user_app_preferences.txt', 'w') as file:
+    with open('../data_files/user_app_preferences.txt', 'w') as file:
         file.write(f'{fontsize}::{volume}')
 
 def return_to_main_menu(root, fontsize, volume):
@@ -50,7 +50,7 @@ def create_admin_password_screen(root, fontsize, volume):
 
 def check_ending_based_on_choices(chosen_story):
     extracted_choices = []
-    filename = "data.json"
+    filename = "../data_files/data.json"
     story_data = get_json_data(filename)["story_data"][f"{chosen_story}"]["choices"]
     for choice in story_data:
         choice_info = {"id": choice["id"], "choices": {}}

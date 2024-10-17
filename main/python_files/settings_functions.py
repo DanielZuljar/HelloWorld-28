@@ -17,12 +17,12 @@ def volume_update(volume):
 
 
 def update_settings_save(fontsize, volume):
-    with open('user_app_preferences.txt', 'w') as file:
+    with open('../data_files/user_app_preferences.txt', 'w') as file:
         file.write(F'{fontsize}::{volume}')
 
 
 def get_volume():
-    with open("user_app_preferences.txt", "r") as file:
+    with open("../data_files/user_app_preferences.txt", "r") as file:
         line = file.read().strip()
         font, sound = line.split('::')
         return int(sound)
@@ -50,7 +50,7 @@ def create_settings_menu(root, fontsize):
 
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
-    background_image_choose_story = resize_background('./Images/lord_background_blur.png', window_width, window_height)
+    background_image_choose_story = resize_background('../images/lord_background_blur.png', window_width, window_height)
     background_image_blur = Label(root, image=background_image_choose_story)
     background_image_blur.image = background_image_choose_story
     background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)

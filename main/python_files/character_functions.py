@@ -4,6 +4,10 @@ from PIL import Image, ImageTk
 from game_tekst_pages import run_story
 from data import get_json_data, add_character_to_json
 
+global user_has_not_created_character
+user_has_not_created_character = True
+
+
 def return_to_main_menu(root, fontsize):
     main_menu(root, fontsize)
 
@@ -15,7 +19,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     choose_character_label = Label(text="Choose your character!")
     choose_character_label.pack(pady=10)
 
-    frodo_image = Image.open('./images/frodo_baggings_profile.png')
+    frodo_image = Image.open('../images/frodo_baggings_profile.png')
     frodo_image_resized = frodo_image.resize((230, 230))
     frodo_image_clickable = ImageTk.PhotoImage(frodo_image_resized)
     frodo_image_frame = Frame(root)
@@ -25,7 +29,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     label_frodo = Label(frodo_image_frame, text="Frodo", font=("Arial", fontsize))
     label_frodo.pack()
 
-    gandalf_image = Image.open('./images/gandalf_gray_profile.png')
+    gandalf_image = Image.open('../images/gandalf_gray_profile.png')
     gandalf_image_resized = gandalf_image.resize((230, 230))
     gandalf_image_clickable = ImageTk.PhotoImage(gandalf_image_resized)
     gandalf_image_frame = Frame(root)
@@ -35,7 +39,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     label_gandalf = Label(gandalf_image_frame, text="Gandalf", font=("Arial", fontsize))
     label_gandalf.pack()
 
-    smeagol_image = Image.open('./images/smeagol_profile.png')
+    smeagol_image = Image.open('../images/smeagol_profile.png')
     smeagol_image_resized = smeagol_image.resize((230, 230))
     smeagol_image_clickable = ImageTk.PhotoImage(smeagol_image_resized)
     smeagol_image_frame = Frame(root)
@@ -45,7 +49,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     label_smeagol = Label(smeagol_image_frame, text="Smeagol", font=("Arial", fontsize))
     label_smeagol.pack()
 
-    legolas_image = Image.open('./images/legolas_profile.png')
+    legolas_image = Image.open('../images/legolas_profile.png')
     legolas_image_resized = legolas_image.resize((230, 230))
     legolas_image_clickable = ImageTk.PhotoImage(legolas_image_resized)
     legolas_image_frame = Frame(root)
@@ -55,7 +59,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     label_legolas = Label(legolas_image_frame, text="Legolas", font=("Arial", fontsize))
     label_legolas.pack()
 
-    gimli_image = Image.open('./images/gimli_profile.png')
+    gimli_image = Image.open('../images/gimli_profile.png')
     gimli_image_resized = gimli_image.resize((230, 230))
     gimli_image_clickable = ImageTk.PhotoImage(gimli_image_resized)
     gimli_image_frame = Frame(root)
@@ -65,7 +69,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     label_gimli = Label(gimli_image_frame, text="Gimli", font=("Arial", fontsize))
     label_gimli.pack()
 
-    custom_char_image = Image.open('./images/custom_char.png')
+    custom_char_image = Image.open('../images/custom_char.png')
     custom_char_image_resized = custom_char_image.resize((230, 230))
     custom_char_image_clickable = ImageTk.PhotoImage(custom_char_image_resized)
     custom_char_image_frame = Frame(root)
@@ -137,7 +141,7 @@ def make_new_character(root, fontsize):
     selected_race_choice = OptionMenu(centered_frame, selected_race, *race_list)
     selected_race_choice.pack()
 
-    weapon_info, weapon_names= get_weapon_list_and_description("data.json")
+    weapon_info, weapon_names= get_weapon_list_and_description("../data_files/data.json")
     choose_item_text = Label(centered_frame, text="What item do you choose?", font=("Arial", fontsize))
     selected_item = StringVar(centered_frame)
     selected_item.set("Choose an option")
@@ -154,36 +158,38 @@ def make_new_character(root, fontsize):
     error_text_message.pack()
 
 def save_character_and_play(username, description, race, item, root, fontsize):
-    if username == "":
-        update_succes_state("Please choose a username.", False)
-        return
-    if description == "":
-        update_succes_state("Please choose a description.", False)
-        return
-    if race == "Choose an option":
-        update_succes_state("Please choose a race.", False)
-        return
-    if item == "Choose an option":
-        update_succes_state("Please choose a item.", False)
-        return
-    update_succes_state("", False)
-    users = get_json_data("data.json")["characters"]
-    existing_users = []
-    for user in users:
-        existing_users.append(user["name"])
-    if username in existing_users:
-        update_succes_state("That character already exists", False)
-        return
-    new_character = {"id": len(users) + 1,
-                     "name": username,
-                     "description": description,
-                     "species": race,
-                     "stats":
-                         {"health": 15,
-                          "attack": 13,
-                          "defense": 11}}
-    add_character_to_json("data.json",new_character)
-    update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel", True)
+
+    if user_has_not_created_character:
+        if username == "":
+            update_succes_state("Please choose a username.", False)
+            return
+        if description == "":
+            update_succes_state("Please choose a description.", False)
+            return
+        if race == "Choose an option":
+            update_succes_state("Please choose a race.", False)
+            return
+        if item == "Choose an option":
+            update_succes_state("Please choose a item.", False)
+            return
+        update_succes_state("", False)
+        users = get_json_data("../data_files/data.json")["characters"]
+        existing_users = []
+        for user in users:
+            existing_users.append(user["name"])
+        if username in existing_users:
+            update_succes_state("That character already exists", False)
+            return
+        new_character = {"id": len(users) + 1,
+                         "name": username,
+                         "description": description,
+                         "species": race,
+                         "stats":
+                             {"health": 15,
+                              "attack": 13,
+                              "defense": 11}}
+        add_character_to_json("../data_files/data.json", new_character)
+        update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel", True)
 
 
 
