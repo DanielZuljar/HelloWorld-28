@@ -23,11 +23,16 @@ def run_story(root, story_number, character):
 
     starting_choice_index = saved_data.get("choice_moment_id", 0)
 
+    data = get_json_data('data.json')
+    character_dict = {}
+    for i in data["characters"]:
+        if i["name"] == character:
+            character_dict = i
     progress_story(root, story_choices, starting_choice_index, story_number, character_dict)
 
 
 def progress_story(root, story_choices, choice_index, story_number, character):
-    if choice_index >= len(story_choices):
+    if choice_index == len(story_choices) - 1:
         return
 
     choice_data = story_choices[choice_index]
@@ -123,23 +128,18 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
 
 
 def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character):
-    # Fetch the options and the selected option
     options = story_choices[choice_index]['options']
     selected_option = options[selected_option_key]
     enemy = []
 
-    # Handle battle scenario
     if selected_option['battle']:
         enemy = selected_option['enemies']
 
-    # Retrieve the player's current saved data
     saved_data = load(character, story_number)
 
-    # If no saved data exists, initialize the `choice_value` to 0
     if saved_data is None:
         saved_data = {"choice_value": 0}
 
-    # Update the `choice_value` based on the selected option's `decision_value`
     current_choice_value = saved_data.get("choice_value", 0)
     updated_choice_value = current_choice_value + selected_option['decision_value']
 
