@@ -1,19 +1,22 @@
 from tkinter import *
-from main import main_menu
 from admin_functions import create_admin_password_screen
 import pygame
+
 
 def update_font_size(font_size):
     font_size_value = int(float(font_size))
     sample_text.config(font=("Arial", font_size_value))
 
+
 def volume_update(volume):
     volume_value_label.config(text=f"volume: {volume}")
-    pygame.mixer.music.set_volume(int(volume)/100)
+    pygame.mixer.music.set_volume(int(volume) / 100)
+
 
 def update_settings_save(fontsize, volume):
     with open('user_app_preferences.txt', 'w') as file:
         file.write(F'{fontsize}::{volume}')
+
 
 def get_volume():
     with open("user_app_preferences.txt", "r") as file:
@@ -21,9 +24,12 @@ def get_volume():
         font, sound = line.split('::')
         return int(sound)
 
+
 def return_to_main_menu(root, fontsize, volume):
+    from main import main_menu
     update_settings_save(fontsize, volume)
     main_menu(root, fontsize)
+
 
 def create_settings_menu(root, fontsize):
     global sample_text
@@ -50,8 +56,10 @@ def create_settings_menu(root, fontsize):
     sample_text = Label(root, text="This is the current font size.", font=("Arial", fontsize))
     sample_text.pack(pady=20)
 
-    button_admin_setting = Button(root, text="Enable admin setting", font=("Arial", fontsize), command=lambda: create_admin_password_screen(root, fontsize, volume))
+    button_admin_setting = Button(root, text="Enable admin setting", font=("Arial", fontsize),
+                                  command=lambda: create_admin_password_screen(root, fontsize, volume))
     button_admin_setting.pack(pady=10)
 
-    return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize), command=lambda: return_to_main_menu(root, font_slider.get(), volume_slider.get()))
+    return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize),
+                           command=lambda: return_to_main_menu(root, font_slider.get(), volume_slider.get()))
     return_button.place(x=0, y=0)
