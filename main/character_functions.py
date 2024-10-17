@@ -1,15 +1,11 @@
-from pyglet import image
-
-from data import get_json_data
 from tkinter import *
 from main import main_menu
 from PIL import Image, ImageTk
 from game_tekst_pages import run_story
-
+from data import get_json_data
 
 def return_to_main_menu(root, fontsize):
     main_menu(root, fontsize)
-
 
 def create_choose_character_screen(root, fontsize, story_id):
     for widget in root.winfo_children():
@@ -24,8 +20,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     frodo_image_clickable = ImageTk.PhotoImage(frodo_image_resized)
     frodo_image_frame = Frame(root)
     frodo_image_frame.pack(side=LEFT, padx=20, pady=20)
-    button_frodo = Button(frodo_image_frame, image=frodo_image_clickable,
-                          command=lambda: choose_character(root, story_id, "Frodo Baggings"))
+    button_frodo = Button(frodo_image_frame, image=frodo_image_clickable, command=lambda: choose_character(root, story_id, "frodo"))
     button_frodo.pack(pady=10)
     label_frodo = Label(frodo_image_frame, text="Frodo", font=("Arial", fontsize))
     label_frodo.pack()
@@ -35,8 +30,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     gandalf_image_clickable = ImageTk.PhotoImage(gandalf_image_resized)
     gandalf_image_frame = Frame(root)
     gandalf_image_frame.pack(side=LEFT, padx=20, pady=20)
-    button_gandalf = Button(gandalf_image_frame, image=gandalf_image_clickable,
-                            command=lambda: choose_character(root, story_id, "andalf the Grey"))
+    button_gandalf = Button(gandalf_image_frame, image=gandalf_image_clickable, command=lambda: choose_character(root, story_id, "gandalf"))
     button_gandalf.pack(pady=10)
     label_gandalf = Label(gandalf_image_frame, text="Gandalf", font=("Arial", fontsize))
     label_gandalf.pack()
@@ -46,8 +40,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     smeagol_image_clickable = ImageTk.PhotoImage(smeagol_image_resized)
     smeagol_image_frame = Frame(root)
     smeagol_image_frame.pack(side=LEFT, padx=20, pady=20)
-    button_smeagol = Button(smeagol_image_frame, image=smeagol_image_clickable,
-                            command=lambda: choose_character(root, story_id, "Smeagol"))
+    button_smeagol = Button(smeagol_image_frame, image=smeagol_image_clickable, command=lambda: choose_character(root, story_id, "smeagol"))
     button_smeagol.pack(pady=10)
     label_smeagol = Label(smeagol_image_frame, text="Smeagol", font=("Arial", fontsize))
     label_smeagol.pack()
@@ -57,8 +50,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     legolas_image_clickable = ImageTk.PhotoImage(legolas_image_resized)
     legolas_image_frame = Frame(root)
     legolas_image_frame.pack(side=LEFT, padx=20, pady=20)
-    button_legolas = Button(legolas_image_frame, image=legolas_image_clickable,
-                            command=lambda: choose_character(root, story_id, "Legolas"))
+    button_legolas = Button(legolas_image_frame, image=legolas_image_clickable, command=lambda: choose_character(root, story_id, "legolas"))
     button_legolas.pack(pady=10)
     label_legolas = Label(legolas_image_frame, text="Legolas", font=("Arial", fontsize))
     label_legolas.pack()
@@ -68,8 +60,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     gimli_image_clickable = ImageTk.PhotoImage(gimli_image_resized)
     gimli_image_frame = Frame(root)
     gimli_image_frame.pack(side=LEFT, padx=20, pady=20)
-    button_gimli = Button(gimli_image_frame, image=gimli_image_clickable,
-                          command=lambda: choose_character(root, story_id, "Gimli"))
+    button_gimli = Button(gimli_image_frame, image=gimli_image_clickable, command=lambda: choose_character(root, story_id, "gimli"))
     button_gimli.pack(pady=10)
     label_gimli = Label(gimli_image_frame, text="Gimli", font=("Arial", fontsize))
     label_gimli.pack()
@@ -79,14 +70,12 @@ def create_choose_character_screen(root, fontsize, story_id):
     custom_char_image_clickable = ImageTk.PhotoImage(custom_char_image_resized)
     custom_char_image_frame = Frame(root)
     custom_char_image_frame.pack(side=LEFT, padx=20, pady=20)
-    button_custom_character = Button(custom_char_image_frame, image=custom_char_image_clickable,
-                                     command=lambda: make_new_character())
+    button_custom_character = Button(custom_char_image_frame, image=custom_char_image_clickable, command=lambda: make_new_character(root, fontsize))
     button_custom_character.pack(pady=10)
     label_custom_character = Label(custom_char_image_frame, text="Create\ncustom character", font=("Arial", fontsize))
     label_custom_character.pack()
 
-    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize),
-                           command=lambda: return_to_main_menu(root, fontsize))
+    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize))
     return_button.place(x=1, y=1)
 
     frodo_image_frame.image = frodo_image_clickable
@@ -96,13 +85,62 @@ def create_choose_character_screen(root, fontsize, story_id):
     gimli_image_frame.image = gimli_image_clickable
     custom_char_image_frame.image = custom_char_image_clickable
 
-
 def choose_character(root, story_id, character):
-    print(f"Character: {character} koos voor het verhaal: {story_id}")
     run_story(root, story_id, character)
     pass
 
+def update_weapon_description(weapon_list, current_weapon):
+    for item in weapon_list:
+        if current_weapon == item:
+            weapon_description_text.config(text=weapon_list.get(item))
 
-def make_new_character():
-    # user_choice, name, species, skill, icon
+def get_weapon_list_and_description(filename):
+    weapon_info = {}
+    weapon_names = []
+    raw_data = get_json_data(filename)
+    weapons = raw_data["weapons"]
+    for weapon in weapons:
+        weapon_info[weapon["name"]] = weapon["description"]
+        weapon_names.append(weapon["name"])
+    return weapon_info, weapon_names
+
+def make_new_character(root, fontsize):
+    global weapon_description_text
+    for widget in root.winfo_children():
+        widget.destroy()
+    centered_frame = Frame(root)
+    centered_frame.place(relx=0.5, rely=0.5, anchor=CENTER)
+
+    username_text = Label(centered_frame, text="What is your character name?", font=("Arial", fontsize))
+    username_input = Entry(centered_frame, font=("Arial", fontsize))
+    username_text.pack()
+    username_input.pack()
+
+    description_text = Label(centered_frame, text="What is your character's description?", font=("Arial", fontsize))
+    description_input = Entry(centered_frame, font=("Arial", fontsize))
+    description_text.pack()
+    description_input.pack()
+
+    race_list = ["Dwarf","Human", "Elf", "Hobbit", "Ent", "Istari"]
+    choose_race_text = Label(centered_frame, text="What is your character's race?", font=("Arial", fontsize))
+    value = StringVar(centered_frame)
+    value.set("Choose an option")
+    choose_race_text.pack()
+    selected_race_choice = OptionMenu(centered_frame, value, *race_list)
+    selected_race_choice.pack()
+
+    weapon_info, weapon_names= get_weapon_list_and_description("data.json")
+    choose_weapon_text = Label(centered_frame, text="What weapon do you choose?", font=("Arial", fontsize))
+    option_menu = StringVar(centered_frame)
+    option_menu.set("Choose an option")
+    selected_weapon_choice = OptionMenu(centered_frame, option_menu, *weapon_names, command=lambda _:update_weapon_description(weapon_info, option_menu.get()))
+    weapon_description_text = Label(centered_frame, text="", font=("Arial", fontsize))
+    choose_weapon_text.pack()
+    selected_weapon_choice.pack()
+    weapon_description_text.pack()
+
+    confirm_button = Button(centered_frame, text="Save character and play", font=("Arial", fontsize), command=lambda : save_character())
+    confirm_button.pack()
+
+def save_character():
     pass
