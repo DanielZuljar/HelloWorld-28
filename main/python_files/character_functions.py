@@ -26,7 +26,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     frodo_image_frame = Frame(root)
     frodo_image_frame.pack(side=LEFT, padx=20, pady=20)
     button_frodo = Button(frodo_image_frame, image=frodo_image_clickable,
-                          command=lambda: choose_character(root, story_id, "Frodo Baggings"))
+                          command=lambda: choose_character(root, story_id, "Frodo Baggings", fontsize))
     button_frodo.pack(pady=10)
     label_frodo = Label(frodo_image_frame, text="Frodo", font=("Arial", fontsize))
     label_frodo.pack()
@@ -37,7 +37,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     gandalf_image_frame = Frame(root)
     gandalf_image_frame.pack(side=LEFT, padx=20, pady=20)
     button_gandalf = Button(gandalf_image_frame, image=gandalf_image_clickable,
-                            command=lambda: choose_character(root, story_id, "Gandalf the Grey"))
+                            command=lambda: choose_character(root, story_id, "Gandalf the Grey", fontsize))
     button_gandalf.pack(pady=10)
     label_gandalf = Label(gandalf_image_frame, text="Gandalf", font=("Arial", fontsize))
     label_gandalf.pack()
@@ -48,7 +48,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     smeagol_image_frame = Frame(root)
     smeagol_image_frame.pack(side=LEFT, padx=20, pady=20)
     button_smeagol = Button(smeagol_image_frame, image=smeagol_image_clickable,
-                            command=lambda: choose_character(root, story_id, "Smeagol"))
+                            command=lambda: choose_character(root, story_id, "Smeagol", fontsize))
     button_smeagol.pack(pady=10)
     label_smeagol = Label(smeagol_image_frame, text="Smeagol", font=("Arial", fontsize))
     label_smeagol.pack()
@@ -59,7 +59,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     legolas_image_frame = Frame(root)
     legolas_image_frame.pack(side=LEFT, padx=20, pady=20)
     button_legolas = Button(legolas_image_frame, image=legolas_image_clickable,
-                            command=lambda: choose_character(root, story_id, "Legolas"))
+                            command=lambda: choose_character(root, story_id, "Legolas", fontsize))
     button_legolas.pack(pady=10)
     label_legolas = Label(legolas_image_frame, text="Legolas", font=("Arial", fontsize))
     label_legolas.pack()
@@ -70,7 +70,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     gimli_image_frame = Frame(root)
     gimli_image_frame.pack(side=LEFT, padx=20, pady=20)
     button_gimli = Button(gimli_image_frame, image=gimli_image_clickable,
-                          command=lambda: choose_character(root, story_id, "Gimli"))
+                          command=lambda: choose_character(root, story_id, "Gimli", fontsize))
     button_gimli.pack(pady=10)
     label_gimli = Label(gimli_image_frame, text="Gimli", font=("Arial", fontsize))
     label_gimli.pack()
@@ -98,8 +98,8 @@ def create_choose_character_screen(root, fontsize, story_id):
     custom_char_image_frame.image = custom_char_image_clickable
 
 
-def choose_character(root, story_id, character):
-    run_story(root, story_id, character)
+def choose_character(root, story_id, character, fontsize):
+    run_story(root, story_id, character, fontsize)
     pass
 
 
@@ -206,5 +206,6 @@ def save_character_and_play(username, description, race, item, root, fontsize, s
                               "attack": 13,
                               "defense": 11}}
         add_character_to_json("../data_files/data.json", new_character)
-        update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel",True)
+        update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel",
+                            True)
         choose_character(root, story_id, username)

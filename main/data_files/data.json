@@ -101,6 +101,17 @@
                 "attack": 10,
                 "defense": 15
             }
+        },
+        {
+            "id": 6,
+            "name": "test",
+            "description": "test",
+            "species": "Dwarf",
+            "stats": {
+                "health": 15,
+                "attack": 13,
+                "defense": 11
+            }
         }
     ],
     "enemies": [
