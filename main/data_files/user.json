@@ -3,20 +3,20 @@
     {
       "character": null,
       "current_story": "story_1",
-      "choice_moment_id": 5,
-      "choice_value": -3
+      "choice_moment_id": 0,
+      "choice_value": 0
     },
     {
       "character": null,
       "current_story": "story_2",
-      "choice_moment_id": 2,
-      "choice_value": 2
+      "choice_moment_id": 0,
+      "choice_value": 0
     },
     {
       "character": null,
       "current_story": "story_3",
-      "choice_moment_id": 2,
-      "choice_value": -2
+      "choice_moment_id": 0,
+      "choice_value": 0
     }
   ]
 }
