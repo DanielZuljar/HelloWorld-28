@@ -38,8 +38,6 @@ def open_new_page(root, story_id, fontsize):
     back_button = Button(root, text="Back To All stories", command=lambda: choose_story_menu(root, fontsize), font=('Arial', fontsize))
     back_button.pack(pady=10)
 
-    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize))
-    return_button.place(x=1, y=1)
     add_back_to_main_menu_button(root, fontsize)
 
 
@@ -104,8 +102,5 @@ def choose_story_menu(root, fontsize):
     story_3_frame.pack(side=LEFT, padx=5)
     story_3_frame.image = story_3_clickable_to_progress_picture
 
-    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize))
-    return_button.place(x=1, y=1)
     add_back_to_main_menu_button(root, fontsize)
-
 

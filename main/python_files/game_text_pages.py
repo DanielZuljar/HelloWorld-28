@@ -41,7 +41,6 @@ def run_story(root, story_number, character, fontsize):
     for i in data["characters"]:
         if i["name"] == character:
             character_dict = i
-    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
     add_back_to_main_menu_button(root, fontsize)
     progress_story(root, story_choices, starting_choice_index, story_number, character_dict, fontsize)
 
@@ -79,7 +78,6 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
     for widget in root.winfo_children():
         widget.destroy()
 
-    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
     add_back_to_main_menu_button(root, fontsize)
 
     if choice_index < len(story_choices):
@@ -98,7 +96,6 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
     for widget in root.winfo_children():
         widget.destroy()
 
-    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
     background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width,
@@ -134,7 +131,6 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     for widget in root.winfo_children():
         widget.destroy()
 
-    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
     background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width, window_height)
@@ -165,7 +161,6 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     choice_2_btn.pack(side=LEFT, padx=10)
     choice_3_btn.pack(side=LEFT, padx=10)
 
-    create_dialogue_label(root, dialogue)
     create_dialogue_label(root, dialogue, fontsize)
 
 
@@ -195,14 +190,11 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
     }
     print(updated_choice_value)
 
-    if choice_index == 7:
     if choice_index == 7:  # This means it's the last choice
         if updated_choice_value > 0:
-            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character)
             no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character, fontsize)
             root.after(1000, lambda: story_won(root, fontsize))  # Correct use of root.after
         else:
-            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character)
             no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character, fontsize)
             root.after(1000, lambda: story_lost(root, fontsize))  # Correct use of root.after
 
@@ -226,4 +218,3 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
         no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character, fontsize)
     else:
         progress_story(root, story_choices, choice_index, story_number, character, fontsize)
-
