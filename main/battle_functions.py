@@ -1,0 +1,3 @@
+
+
+def fight_enemy():
