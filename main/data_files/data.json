@@ -392,7 +392,7 @@
               "decision_value": 1,
               "text": "Head toward the distant light.",
               "response": [
-                "You walk toward a faint glow ahead, hoping it\u00e2\u20ac\u2122s a way out."
+                "You walk toward a faint glow ahead, hoping its a way out."
               ]
             },
             "option2": {
@@ -406,7 +406,7 @@
           },
           "dialogue": [
             "The light from the distance seems inviting, but every step you take in Mirkwood feels like it could lead you deeper into its web of danger.",
-            "You notice strange movements in the shadows\u00e2\u20ac\u201dthere could be reclusive creatures lurking nearby."
+            "You notice strange movements in the shadows there could be reclusive creatures lurking nearby."
           ]
         },
         {
@@ -442,7 +442,7 @@
               "decision_value": 1,
               "text": "Approach the voices carefully.",
               "response": [
-                "You approach cautiously and see two figures\u00e2\u20ac\u201dLegolas and Tauriel."
+                "You approach cautiously and see two figures Legolas and Tauriel."
               ]
             },
             "option2": {
@@ -487,7 +487,7 @@
             }
           },
           "dialogue": [
-            "Legolas and Tauriel seem focused on something else\u00e2\u20ac\u201dthe threat of the spiders that lurk deeper within the forest.",
+            "Legolas and Tauriel seem focused on something else the threat of the spiders that lurk deeper within the forest.",
             "Do you reveal yourself and ask for their aid, or continue hiding?"
           ]
         },
@@ -648,7 +648,7 @@
           },
           "dialogue": [
             "The Ents ponder your words, their eyes glimmering with ancient wisdom.",
-            "Treebeard: 'We have long slumbered, but this Saruman\u00e2\u20ac\u00a6 he has no respect for the forest.'"
+            "Treebeard: 'We have long slumbered, but this Saruman he has no respect for the forest.'"
           ]
         },
         {
@@ -675,14 +675,14 @@
             "option2": {
               "battle": false,
               "decision_value": -1,
-              "text": "Wait and observe Gr\u00c3\u00adma's actions.",
+              "text": "Wait and observe Grma's actions.",
               "response": [
-                "You hesitate, and Gr\u00c3\u00adma gets the chance to escape."
+                "You hesitate, and Grma gets the chance to escape."
               ]
             }
           },
           "dialogue": [
-            "As you discuss your plan, a sneaky figure slinks through the shadows\u00e2\u20ac\u201dit's Gr\u00c3\u00adma Wormtongue.",
+            "As you discuss your plan, a sneaky figure slinks through the shadows's Grma Wormtongue.",
             "Treebeard: 'We must act swiftly, for he is a vile creature.'"
           ]
         },
@@ -742,7 +742,7 @@
             }
           },
           "dialogue": [
-            "With Gr\u00c3\u00adma dealt with, the Ents seem ready to act.",
+            "With Grma dealt with, the Ents seem ready to act.",
             "Treebeard: 'Isengard must answer for its crimes!'"
           ]
         },
