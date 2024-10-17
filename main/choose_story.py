@@ -44,8 +44,7 @@ def choose_story_menu(root, fontsize):
 
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
-    background_image_choose_story = resize_background('./Images/background_image_2_blur.png', window_width,
-                                                      window_height)
+    background_image_choose_story = resize_background('./Images/background_image_2_blur.png', window_width, window_height)
     background_image_blur = Label(root, image=background_image_choose_story)
     background_image_blur.image = background_image_choose_story
     background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
@@ -55,7 +54,7 @@ def choose_story_menu(root, fontsize):
     adventure_text_image = Image.open("./Images/adventure_txt.png")
     adventure_text_resized_image = adventure_text_image.resize((600, 150))
     adventure_text_photo = ImageTk.PhotoImage(adventure_text_resized_image)
-    adventure_text_label = Label(root, image=adventure_text_photo)
+    adventure_text_label = Label(root, image=adventure_text_photo, bg='#b5a891')
     adventure_text_label.image = adventure_text_photo
     adventure_text_label.pack(pady=50)
 
