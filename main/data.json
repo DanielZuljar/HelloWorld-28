@@ -53,7 +53,7 @@
       "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
       "species": "Hobbit",
       "stats": {
-        "health_points": 18,
+        "health": 18,
         "attack": 12,
         "defense": 12
       }
