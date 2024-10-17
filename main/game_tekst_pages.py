@@ -2,6 +2,7 @@ import json
 from tkinter import *
 from save_file_function import *
 from data import *
+from battle_functions import *
 
 story = ""
 choice_value = 0
@@ -140,7 +141,8 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
     if selected_option['response']:
         no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
     elif selected_option['battle']:
-        print("Start battle here")
+        fight_enemy(character, enemy)
+
         progress_story(root, story_choices, choice_index, story_number, character)
     else:
         progress_story(root, story_choices, choice_index, story_number, character)

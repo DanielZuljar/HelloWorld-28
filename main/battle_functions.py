@@ -17,7 +17,10 @@ def read_enemy_stats(enemy_name):
         if enemy["name"] == enemy_name:
             return enemy["stats"]
 
-def fight_enemy(stats_hero, stats_enemy):
+def fight_enemy(character, enemy):
+    stats_hero = read_hero_stats(character)
+    stats_enemy = read_enemy_stats(enemy)
+
     score_hero = int(stats_hero["attack"]) * int(stats_hero["health"]) / int(stats_enemy["defense"])
     score_enemy = int(stats_enemy["attack"]) * int(stats_enemy["health"]) / int(stats_hero["defense"])
 
