@@ -53,9 +53,9 @@
       "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
       "species": "Hobbit",
       "stats": {
-        "health": 18,
-        "attack": 12,
-        "defense": 12
+        "health": 1,
+        "attack": 1,
+        "defense": 1
       }
     },
     {
@@ -137,7 +137,7 @@
         "defense": 14
       }
     },
-     {
+    {
       "id": 4,
       "name": "Spider",
       "description": "",
@@ -147,7 +147,7 @@
         "attack": 18,
         "defense": 4
       }
-     }
+    }
   ],
   "story_data": {
     "story_1": {
@@ -239,7 +239,9 @@
           "options": {
             "option1": {
               "battle": true,
-              "enemies": ["nazgul"],
+              "enemies": [
+                "nazgul"
+              ],
               "decision_value": 1,
               "text": "Yes",
               "response": "",
@@ -403,7 +405,9 @@
           "options": {
             "option1": {
               "battle": true,
-              "enemies": ["spider"],
+              "enemies": [
+                "spider"
+              ],
               "decision_value": 1,
               "text": "Fight alongside Legolas and Tauriel.",
               "response": [
@@ -484,220 +488,224 @@
       ]
     },
     "story_3": {
-    "choices": [
-      {
-        "id": 1,
-        "options": {
-          "option1": {
-            "battle": false,
-            "decision_value": 1,
-            "text": "Introduce yourself to Treebeard.",
-            "response": ""
+      "choices": [
+        {
+          "id": 1,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Introduce yourself to Treebeard.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to sneak past the Ents.",
+              "response": [
+                "You move quietly, but the Ents are aware of your presence."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Try to sneak past the Ents.",
-            "response": [
-              "You move quietly, but the Ents are aware of your presence."
-            ]
-          }
+          "dialogue": [
+            "{selected character} stands amidst the ancient trees of Fangorn, seeking the wise Ents to rally against Saruman's tyranny.",
+            "A deep, rumbling voice calls out, 'Who goes there? Identify yourself!'"
+          ]
         },
-        "dialogue": [
-          "{selected character} stands amidst the ancient trees of Fangorn, seeking the wise Ents to rally against Saruman's tyranny.",
-          "A deep, rumbling voice calls out, 'Who goes there? Identify yourself!'"
-        ]
-      },
-      {
-        "id": 2,
-        "options": {
-          "option1": {
-            "battle": false,
-            "decision_value": 1,
-            "text": "Explain the threat of Saruman.",
-            "response": ""
+        {
+          "id": 2,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Explain the threat of Saruman.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Dismiss the Ents' concerns.",
+              "response": [
+                "You brush aside their worries, thinking they don't understand the danger."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Dismiss the Ents' concerns.",
-            "response": [
-              "You brush aside their worries, thinking they don't understand the danger."
-            ]
-          }
+          "dialogue": [
+            "Treebeard, the oldest of the Ents, listens intently, his bark-like skin shifting in the dim light.",
+            "Treebeard: 'Speak your mind, young one. What troubles your heart?'"
+          ]
         },
-        "dialogue": [
-          "Treebeard, the oldest of the Ents, listens intently, his bark-like skin shifting in the dim light.",
-          "Treebeard: 'Speak your mind, young one. What troubles your heart?'"
-        ]
-      },
-      {
-        "id": 3,
-        "options": {
-          "option1": {
-            "battle": false,
-            "decision_value": 1,
-            "text": "Appeal to the Ents' sense of duty.",
-            "response": [
-              "You remind them of their role as guardians of the forest."
-            ]
+        {
+          "id": 3,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Appeal to the Ents' sense of duty.",
+              "response": [
+                "You remind them of their role as guardians of the forest."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Promise them riches in exchange for their help.",
+              "response": [
+                "You mention gold, but the Ents are unimpressed."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Promise them riches in exchange for their help.",
-            "response": [
-              "You mention gold, but the Ents are unimpressed."
-            ]
-          }
+          "dialogue": [
+            "The Ents ponder your words, their eyes glimmering with ancient wisdom.",
+            "Treebeard: 'We have long slumbered, but this Saruman… he has no respect for the forest.'"
+          ]
         },
-        "dialogue": [
-          "The Ents ponder your words, their eyes glimmering with ancient wisdom.",
-          "Treebeard: 'We have long slumbered, but this Saruman… he has no respect for the forest.'"
-        ]
-      },
-      {
-        "id": 4,
-        "options": {
-          "option1": {
-            "battle": true,
-            "enemies": ["grima"],
-            "decision_value": 1,
-            "text": "Confront Gríma Wormtongue together.",
-            "response": [
-              "The Ents agree to assist you in confronting Saruman's minion."
-            ],
-            "win_response": [
-              "You defeat Gríma, and the Ents rally behind you.",
-              "Treebeard: 'Now we shall march to Isengard!'"
-            ],
-            "lose_response": [
-              "Gríma escapes, warning Saruman of your intentions."
-            ]
+        {
+          "id": 4,
+          "options": {
+            "option1": {
+              "battle": true,
+              "enemies": [
+                "grima"
+              ],
+              "decision_value": 1,
+              "text": "Confront Gríma Wormtongue together.",
+              "response": [
+                "The Ents agree to assist you in confronting Saruman's minion."
+              ],
+              "win_response": [
+                "You defeat Gríma, and the Ents rally behind you.",
+                "Treebeard: 'Now we shall march to Isengard!'"
+              ],
+              "lose_response": [
+                "Gríma escapes, warning Saruman of your intentions."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Wait and observe Gríma's actions.",
+              "response": [
+                "You hesitate, and Gríma gets the chance to escape."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Wait and observe Gríma's actions.",
-            "response": [
-              "You hesitate, and Gríma gets the chance to escape."
-            ]
-          }
+          "dialogue": [
+            "As you discuss your plan, a sneaky figure slinks through the shadows—it's Gríma Wormtongue.",
+            "Treebeard: 'We must act swiftly, for he is a vile creature.'"
+          ]
         },
-        "dialogue": [
-          "As you discuss your plan, a sneaky figure slinks through the shadows—it's Gríma Wormtongue.",
-          "Treebeard: 'We must act swiftly, for he is a vile creature.'"
-        ]
-      },
-      {
-        "id": 5,
-        "options": {
-          "option1": {
-            "battle": true,
-            "enemy": ["bert-jan"],
-            "decision_value": 1,
-            "text": "Launch a surprise attack on Bert-Jan.",
-            "response": [
-              "You and the Ents spring into action."
-            ],
-            "win_response": [
-              "Bert-Jan is captured, and you gain the trust of the Ents.",
-              "Treebeard: 'You have proven your worth, young one.'"
-            ],
-            "lose_response": [
-              "The ambush fails, and Bert-Jan escapes again."
-            ]
+        {
+          "id": 5,
+          "options": {
+            "option1": {
+              "battle": true,
+              "enemy": [
+                "bert-jan"
+              ],
+              "decision_value": 1,
+              "text": "Launch a surprise attack on Bert-Jan.",
+              "response": [
+                "You and the Ents spring into action."
+              ],
+              "win_response": [
+                "Bert-Jan is captured, and you gain the trust of the Ents.",
+                "Treebeard: 'You have proven your worth, young one.'"
+              ],
+              "lose_response": [
+                "The ambush fails, and Bert-Jan escapes again."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to reason with Bert-Jan.",
+              "response": [
+                "You attempt diplomacy, but he mocks your efforts."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Try to reason with Bert-Jan.",
-            "response": [
-              "You attempt diplomacy, but he mocks your efforts."
-            ]
-          }
+          "dialogue": [
+            "With Isengard nearby, the time for hesitation is over.",
+            "Treebeard: 'The time for words has passed. We shall show him the power of the Ents!'"
+          ]
         },
-        "dialogue": [
-          "With Isengard nearby, the time for hesitation is over.",
-          "Treebeard: 'The time for words has passed. We shall show him the power of the Ents!'"
-        ]
-      },
-      {
-        "id": 6,
-        "options": {
-          "option1": {
-            "battle": false,
-            "decision_value": 1,
-            "text": "Rally the Ents for a march on Isengard.",
-            "response": [
-              "You encourage the Ents to prepare for battle."
-            ]
+        {
+          "id": 6,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Rally the Ents for a march on Isengard.",
+              "response": [
+                "You encourage the Ents to prepare for battle."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Suggest they go back to sleep.",
+              "response": [
+                "You suggest resting, but the Ents are roused by the thought of Saruman."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Suggest they go back to sleep.",
-            "response": [
-              "You suggest resting, but the Ents are roused by the thought of Saruman."
-            ]
-          }
+          "dialogue": [
+            "With Gríma dealt with, the Ents seem ready to act.",
+            "Treebeard: 'Isengard must answer for its crimes!'"
+          ]
         },
-        "dialogue": [
-          "With Gríma dealt with, the Ents seem ready to act.",
-          "Treebeard: 'Isengard must answer for its crimes!'"
-        ]
-      },
-      {
-        "id": 7,
-        "options": {
-          "option1": {
-            "battle": false,
-            "decision_value": 1,
-            "text": "Lead the Ents into battle.",
-            "response": [
-              "You take the lead as the Ents march toward Isengard."
-            ]
+        {
+          "id": 7,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Lead the Ents into battle.",
+              "response": [
+                "You take the lead as the Ents march toward Isengard."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay back and let the Ents handle it.",
+              "response": [
+                "You remain hidden, hoping for a peaceful resolution."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Stay back and let the Ents handle it.",
-            "response": [
-              "You remain hidden, hoping for a peaceful resolution."
-            ]
-          }
+          "dialogue": [
+            "The ground shakes with the march of the Ents as they prepare to confront Saruman.",
+            "Treebeard: 'Onward, to Isengard!'"
+          ]
         },
-        "dialogue": [
-          "The ground shakes with the march of the Ents as they prepare to confront Saruman.",
-          "Treebeard: 'Onward, to Isengard!'"
-        ]
-      },
-      {
-        "id": 8,
-        "options": {
-          "option1": {
-            "battle": false,
-            "decision_value": 1,
-            "text": "Confront Saruman together with the Ents.",
-            "response": [
-              "You reach Isengard, ready to face Saruman."
-            ]
+        {
+          "id": 8,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Confront Saruman together with the Ents.",
+              "response": [
+                "You reach Isengard, ready to face Saruman."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Fail to convince the Ents to act.",
+              "response": [
+                "Without your leadership, the Ents hesitate, and Saruman remains undisturbed."
+              ]
+            }
           },
-          "option2": {
-            "battle": false,
-            "decision_value": -1,
-            "text": "Fail to convince the Ents to act.",
-            "response": [
-              "Without your leadership, the Ents hesitate, and Saruman remains undisturbed."
-            ]
-          }
-        },
-        "dialogue": [
-          "As you arrive at Isengard, you feel the weight of the Ents' expectations.",
-          "Treebeard: 'Let us show Saruman the strength of the forest!'"
-        ]
-      }
-    ]
-  }
+          "dialogue": [
+            "As you arrive at Isengard, you feel the weight of the Ents' expectations.",
+            "Treebeard: 'Let us show Saruman the strength of the forest!'"
+          ]
+        }
+      ]
+    }
   }
 }

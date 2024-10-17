@@ -7,8 +7,8 @@ from battle_functions import *
 story = ""
 choice_value = 0
 
+
 def run_story(root, story_number, character):
-    print(character)
     json_data = get_json_data("data.json")
     character_dict = {}
     for data in json_data['characters']:
@@ -22,24 +22,21 @@ def run_story(root, story_number, character):
     story_choices = story_data['choices']
 
     starting_choice_index = saved_data.get("choice_moment_id", 0)
-    print(starting_choice_index)
-    print(saved_data)
 
     data = get_json_data('data.json')
     character_dict = {}
     for i in data["characters"]:
         if i["name"] == character:
             character_dict = i
-    print(f"test: {character_dict}")
     progress_story(root, story_choices, starting_choice_index, story_number, character_dict)
 
 
 def progress_story(root, story_choices, choice_index, story_number, character):
-    if choice_index >= len(story_choices):
+    if choice_index == len(story_choices) - 1:
         return
 
     choice_data = story_choices[choice_index]
-    dialogue = replace_in_string(" \n".join(choice_data['dialogue']), character['name'])  # Replace placeholder
+    dialogue = replace_in_string(" \n".join(choice_data['dialogue']), character['name'])
     options = choice_data['options']
     num_choices = len(options)
 
@@ -71,10 +68,11 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
     button_frame = Frame(root)
     button_frame.place(relx=0.5, rely=0.15, anchor='n')
 
-    next_button = Button(button_frame, text="Next", padx=50, pady=20,
-                         command=lambda: progress_story(root, story_choices, choice_index, story_number, character))
+    if choice_index < len(story_choices):
+        next_button = Button(button_frame, text="Next", padx=50, pady=20,
+                             command=lambda: progress_story(root, story_choices, choice_index, story_number, character))
 
-    next_button.pack()
+        next_button.pack()
 
     create_dialogue_label(root, response)
 
@@ -125,22 +123,52 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
 
 
 def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character):
+    # Fetch the options and the selected option
     options = story_choices[choice_index]['options']
     selected_option = options[selected_option_key]
+    enemy = []
 
+    # Handle battle scenario
+    if selected_option['battle']:
+        enemy = selected_option['enemies']
+
+    # Retrieve the player's current saved data
+    saved_data = load(character, story_number)
+
+    # If no saved data exists, initialize the `choice_value` to 0
+    if saved_data is None:
+        saved_data = {"choice_value": 0}
+
+    # Update the `choice_value` based on the selected option's `decision_value`
+    current_choice_value = saved_data.get("choice_value", 0)
+    updated_choice_value = current_choice_value + selected_option['decision_value']
+
+    # Prepare the new save data with updated `choice_value` and other information
     new_save_data = {
         "character": character,
-        "inventory": [],
+        "inventory": saved_data.get("inventory", []),  # Preserve inventory
         "current_story": story_number,
         "choice_moment_id": choice_index,
-        "choice_value": selected_option['decision_value']
+        "choice_value": updated_choice_value  # Save the updated choice value
     }
+    print(updated_choice_value)
+    # Update the save file with new data
     update_save_file(new_save_data)
-    if selected_option['response']:
-        no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
-    elif selected_option['battle']:
-        fight_enemy(character, enemy)
 
+    # Check if we need to handle a battle or just progress the story
+    if choice_index == 7:
+        if updated_choice_value > 0:
+            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character)
+        else:
+            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character)
+    elif selected_option['battle']:
+        if fight_enemy(character, enemy[0]):
+            no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
+        else:
+            no_choice(root, f"Je hebt dapper gevochten, maar je bent helaas gedood door de {enemy[0]}", story_choices,
+                      choice_index, story_number, character)
         progress_story(root, story_choices, choice_index, story_number, character)
+    elif selected_option['response']:
+        no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
     else:
         progress_story(root, story_choices, choice_index, story_number, character)
