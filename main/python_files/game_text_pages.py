@@ -194,10 +194,12 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
 
     if choice_index == 7:  # This means it's the last choice
         if updated_choice_value > 0:
+
             no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character,
                       fontsize)
             root.after(1000, lambda: story_won(root, fontsize))
         else:
+
             no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character,
                       fontsize)
             root.after(1000, lambda: story_lost(root, fontsize))
@@ -212,7 +214,8 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
     update_save_file(new_save_data)
     if selected_option['battle']:
         if fight_enemy(character, enemy[0]):
-            no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
+            no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character,
+                      fontsize)
         else:
             no_choice(root, f"You fought bravely, but you were unfortunately killed by the {enemy[0]}", story_choices,
                       choice_index, story_number, character, fontsize)
