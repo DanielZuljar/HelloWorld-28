@@ -91,7 +91,8 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
     create_dialogue_label(root, response, fontsize)
 
 
-def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index, story_number, character, fontsize):
+def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index, story_number, character,
+                fontsize):
     from main import resize_background
     for widget in root.winfo_children():
         widget.destroy()
@@ -133,7 +134,8 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
 
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
-    background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width, window_height)
+    background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width,
+                                                      window_height)
     story_background_image_blur = Label(root, image=background_image_during_story)
     story_background_image_blur.image = background_image_during_story
     story_background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
@@ -192,12 +194,13 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
 
     if choice_index == 7:  # This means it's the last choice
         if updated_choice_value > 0:
-            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character, fontsize)
-            root.after(1000, lambda: story_won(root, fontsize))  # Correct use of root.after
+            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character,
+                      fontsize)
+            root.after(1000, lambda: story_won(root, fontsize))
         else:
-            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character, fontsize)
-            root.after(1000, lambda: story_lost(root, fontsize))  # Correct use of root.after
-
+            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character,
+                      fontsize)
+            root.after(1000, lambda: story_lost(root, fontsize))
 
         new_save_data = {
             "character": [],

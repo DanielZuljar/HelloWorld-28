@@ -497,7 +497,7 @@
             "option1": {
               "battle": true,
               "enemies": [
-                "spider"
+                "Spider"
               ],
               "decision_value": 1,
               "text": "Fight alongside Legolas and Tauriel.",
