@@ -40,12 +40,10 @@ def create_admin_password_screen(root, fontsize, volume):
     password_input.pack(pady=10)
     error_label.pack(pady=10)
 
-    submit_button = Button(center_frame, text="Submit", font=("Arial", fontsize),
-                           command=lambda: check_password(password_input, error_label, root, fontsize, volume))
+    submit_button = Button(center_frame, text="Submit", font=("Arial", fontsize), command=lambda: check_password(password_input, error_label, root, fontsize, volume))
     submit_button.pack(pady=10)
 
-    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize),
-                           command=lambda: return_to_main_menu(root, fontsize, volume))
+    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize, volume))
     return_button.place(x=1, y=1)
 
 def check_ending_based_on_choices(chosen_story):

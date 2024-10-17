@@ -8,7 +8,7 @@ story = ""
 choice_value = 0
 
 
-def run_story(root, story_number, character, fontsize):
+def run_story(root, story_number, character):
     json_data = get_json_data("../data_files/data.json")
     character_dict = {}
     for data in json_data['characters']:
@@ -28,10 +28,10 @@ def run_story(root, story_number, character, fontsize):
     for i in data["characters"]:
         if i["name"] == character:
             character_dict = i
-    progress_story(root, story_choices, starting_choice_index, story_number, character_dict, fontsize)
+    progress_story(root, story_choices, starting_choice_index, story_number, character_dict)
 
 
-def progress_story(root, story_choices, choice_index, story_number, character, fontsize):
+def progress_story(root, story_choices, choice_index, story_number, character):
     if choice_index == len(story_choices) - 1:
         return
 
@@ -43,12 +43,12 @@ def progress_story(root, story_choices, choice_index, story_number, character, f
     if num_choices == 2:
         two_choices(root, replace_in_string(options['option1']['text'], character['name']),
                     replace_in_string(options['option2']['text'], character['name']), dialogue, story_choices,
-                    choice_index, story_number, character, fontsize)
+                    choice_index, story_number, character)
     elif num_choices == 3:
         three_choices(root, replace_in_string(options['option1']['text'], character['name']),
                       replace_in_string(options['option2']['text'], character['name']),
                       replace_in_string(options['option3']['text'], character['name']),
-                      dialogue, story_choices, choice_index, story_number, character, fontsize)
+                      dialogue, story_choices, choice_index, story_number, character)
 
 
 def create_dialogue_label(root, dialogue, fontsize):
@@ -60,7 +60,7 @@ def create_dialogue_label(root, dialogue, fontsize):
     dialogue_label.pack(fill='both', expand=True)
 
 
-def no_choice(root, response, story_choices, choice_index, story_number, character, fontsize):
+def no_choice(root, response, story_choices, choice_index, story_number, character):
     for widget in root.winfo_children():
         widget.destroy()
 
@@ -73,7 +73,7 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
                                                             fontsize))
         next_button.pack()
 
-    create_dialogue_label(root, response, fontsize)
+    create_dialogue_label(root, response)
 
 
 def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index, story_number, character,
@@ -88,20 +88,20 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50,
                           bg='green' if options['option1']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
-                                                        character, fontsize))
+                                                        character))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50,
                           bg='green' if options['option2']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
-                                                        character, fontsize))
+                                                        character))
 
     choice_1_btn.pack(side=LEFT, padx=10)
     choice_2_btn.pack(side=LEFT, padx=10)
 
-    create_dialogue_label(root, dialogue, fontsize)
+    create_dialogue_label(root, dialogue)
 
 
 def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, story_choices, choice_index, story_number,
-                  character, fontsize):
+                  character):
     for widget in root.winfo_children():
         widget.destroy()
 
@@ -112,24 +112,24 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50,
                           bg='green' if options['option1']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
-                                                        character, fontsize))
+                                                        character))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=125, pady=50,
                           bg='green' if options['option2']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
-                                                        character, fontsize))
+                                                        character))
     choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50,
                           bg='green' if options['option3']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option3', story_number,
-                                                        character, fontsize))
+                                                        character))
 
     choice_1_btn.pack(side=LEFT, padx=10)
     choice_2_btn.pack(side=LEFT, padx=10)
     choice_3_btn.pack(side=LEFT, padx=10)
 
-    create_dialogue_label(root, dialogue, fontsize)
+    create_dialogue_label(root, dialogue)
 
 
-def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character, fontsize):
+def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character):
     options = story_choices[choice_index]['options']
     selected_option = options[selected_option_key]
     enemy = []
@@ -174,9 +174,9 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
                       fontsize)
         else:
             no_choice(root, f"You fought bravely, but you were unfortunately killed by the {enemy[0]}", story_choices,
-                      choice_index, story_number, character, fontsize)
-        progress_story(root, story_choices, choice_index, story_number, character, fontsize)
+                      choice_index, story_number, character)
+        progress_story(root, story_choices, choice_index, story_number, character)
     elif selected_option['response']:
-        no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character, fontsize)
+        no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
     else:
-        progress_story(root, story_choices, choice_index, story_number, character, fontsize)
+        progress_story(root, story_choices, choice_index, story_number, character)
