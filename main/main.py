@@ -2,13 +2,16 @@ from tkinter import *
 from music import *
 from PIL import Image, ImageTk
 
+
 def go_to_settings(root, fontsize):
     import settings_functions
     settings_functions.create_settings_menu(root, fontsize)
 
+
 def go_to_story_selection(root, fontsize):
     import choose_story
     choose_story.choose_story_menu(root, fontsize)
+
 
 def close_application(root):
     root.destroy()
@@ -27,6 +30,7 @@ def resize_background(image_path, window_width, window_height):
         new_height = int(new_width / aspect_ratio)
     resized_image = image.resize((new_width, new_height), Image.LANCZOS)
     return ImageTk.PhotoImage(resized_image)
+
 
 def user_app_preferences(filepath):
     with open(filepath, "r") as file:
@@ -53,13 +57,16 @@ def main_menu(root, fontsize):
 
     button_frame = Frame(root, bg='#525d3c')
     button_frame.pack(side="right", padx=10, pady=20)
-
     welcome_label = Label(button_frame, text="Welcome to Joep's Adventures!", font=('Arial', fontsize))
     welcome_label.pack(pady=20)
 
-    button_start_game = Button(button_frame, text="Start Game",font=('Arial', fontsize), height=8, width=50, command=lambda: go_to_story_selection(root, fontsize))
-    button_settings_menu = Button(button_frame, text="Settings", height=8, width=50, font=('Arial', fontsize), command=lambda: go_to_settings(root, fontsize))
-    button_quit_game = Button(button_frame, text="Quit", height=8, width=50, font=('Arial', fontsize), command=lambda: close_application(root))
+#try use images instead of buttons
+    button_start_game = Button(button_frame, text="Start Game", font=('Arial', fontsize), height=8, width=50,
+                               command=lambda: go_to_story_selection(root, fontsize))
+    button_settings_menu = Button(button_frame, text="Settings", height=8, width=50, font=('Arial', fontsize),
+                                  command=lambda: go_to_settings(root, fontsize))
+    button_quit_game = Button(button_frame, text="Quit", height=8, width=50, font=('Arial', fontsize),
+                              command=lambda: close_application(root))
 
     button_start_game.pack(pady=20)
     button_settings_menu.pack(pady=20)
@@ -73,7 +80,6 @@ def main():
     main_menu(root, font_size)
     play_main_menu_music()
     root.mainloop()
-
 
 
 if __name__ == "__main__":
