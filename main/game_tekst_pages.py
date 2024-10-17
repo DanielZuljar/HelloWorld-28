@@ -7,8 +7,6 @@ selected_character = get_json_data('data.json')['characters'][0]
 story = ""
 choice_value = 0
 
-
-#
 def run_story(root, story_number, character):
     json_data = get_json_data("data.json")
     character_dict = {}
