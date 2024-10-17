@@ -51,12 +51,12 @@ def progress_story(root, story_choices, choice_index, story_number, character):
                       dialogue, story_choices, choice_index, story_number, character)
 
 
-def create_dialogue_label(root, dialogue):
+def create_dialogue_label(root, dialogue, fontsize):
     dialogue_frame = Frame(root, padx=10, pady=10)
     dialogue_frame.place(relx=0.5, rely=0.75, relwidth=0.7, anchor='n')
 
     dialogue_label = Label(dialogue_frame, text=dialogue, wraplength=2 * root.winfo_width(),
-                           font=('Helvetica', 14), justify=LEFT)
+                           font=('Helvetica', fontsize), justify=LEFT)
     dialogue_label.pack(fill='both', expand=True)
 
 

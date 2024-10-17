@@ -5,11 +5,7 @@ from data import get_json_data
 save_file = '../data_files/user.json'
 data_file = '../data_files/data.json'
 
-# variabele naam heeft een typefout
-story_numberr = 'story_3'
 
-
-# Load moet aangeroepen worden wanneer en verhaal gestart worden
 def load(character, story_number):
     if os.path.isfile(save_file):
         with open(save_file, 'r') as file:
@@ -49,8 +45,6 @@ def start_new_save(character, story_number):
     update_save_file(new_save_data)
     return new_save_data
 
-
-# gebruik deze bij elke stap om save te update, geef een dict met format zoals in comment boven deze beschreven
 def update_save_file(new_save_data):
     if os.path.isfile(save_file):
         with open(save_file, 'r') as file:
