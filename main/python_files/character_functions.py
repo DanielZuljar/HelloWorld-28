@@ -81,7 +81,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     custom_char_image_frame = Frame(root)
     custom_char_image_frame.pack(side=LEFT, padx=20, pady=20)
     button_custom_character = Button(custom_char_image_frame, image=custom_char_image_clickable,
-                                     command=lambda: make_new_character(root, fontsize))
+                                     command=lambda: make_new_character(root, fontsize, story_id))
     button_custom_character.pack(pady=10)
     label_custom_character = Label(custom_char_image_frame, text="Create\ncustom character", font=("Arial", fontsize))
     label_custom_character.pack()
@@ -128,7 +128,7 @@ def get_weapon_list_and_description(filename):
     return weapon_info, weapon_names
 
 
-def make_new_character(root, fontsize):
+def make_new_character(root, fontsize, story_id):
     global item_description_text
     global error_text_message
     for widget in root.winfo_children():
@@ -168,14 +168,14 @@ def make_new_character(root, fontsize):
     confirm_button = Button(centered_frame, text="Save character and play", font=("Arial", fontsize),
                             command=lambda: save_character_and_play(username_input.get(), description_input.get(),
                                                                     selected_race.get(), selected_item.get(), root,
-                                                                    fontsize))
+                                                                    fontsize, story_id))
     confirm_button.pack()
 
     error_text_message = Label(centered_frame, text="", font=("Arial", fontsize), fg="red")
     error_text_message.pack()
 
 
-def save_character_and_play(username, description, race, item, root, fontsize):
+def save_character_and_play(username, description, race, item, root, fontsize, story_id):
     if user_has_not_created_character:
         if username == "":
             update_succes_state("Please choose a username.", False)
@@ -206,5 +206,5 @@ def save_character_and_play(username, description, race, item, root, fontsize):
                               "attack": 13,
                               "defense": 11}}
         add_character_to_json("../data_files/data.json", new_character)
-        update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel",
-                            True)
+        update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel",True)
+        choose_character(root, story_id, username)
