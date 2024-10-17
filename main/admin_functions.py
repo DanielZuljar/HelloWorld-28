@@ -1,41 +1,35 @@
 from data import get_json_data
 from tkinter import *
 
-
-
 def update_settings_save(fontsize, volume):
     with open('user_app_preferences.txt', 'w') as file:
-        file.write(F'{fontsize}::{volume}')
-
-
+        file.write(f'{fontsize}::{volume}')
 
 def return_to_main_menu(root, fontsize, volume):
     from main import main_menu
     update_settings_save(fontsize, volume)
     main_menu(root, fontsize)
 
-
-def check_password(input_password, error_label):
+def check_password(input_password, error_label, root, fontsize, volume):
     correct_password = "wachtwoord"
 
     if input_password.get() == correct_password:
         error_label.config(text="Password correct! Access granted.", fg="green")
-        # admin functies moeten nog hier komen
+        chosen_story = "example_story"
+        choices = check_ending_based_on_choices(chosen_story)
+        print(choices)
+
     else:
         error_label.config(text="Incorrect password, please try again.", fg="red")
 
 
-# Function to create the password screen
 def create_admin_password_screen(root, fontsize, volume):
-    # Clear the window
     for widget in root.winfo_children():
         widget.destroy()
     root.title("Admin settings")
 
-
     center_frame = Frame(root)
     center_frame.place(relx=0.5, rely=0.5, anchor=CENTER)
-
 
     enter_password_label = Label(center_frame, text="Enter password below", font=("Arial", fontsize))
     password_input = Entry(center_frame, show="*", font=("Arial", fontsize))
@@ -47,7 +41,7 @@ def create_admin_password_screen(root, fontsize, volume):
     error_label.pack(pady=10)
 
     submit_button = Button(center_frame, text="Submit", font=("Arial", fontsize),
-                           command=lambda: check_password(password_input, error_label))
+                           command=lambda: check_password(password_input, error_label, root, fontsize, volume))
     submit_button.pack(pady=10)
 
     return_button = Button(root, text="Return to main menu", font=("Arial", fontsize),
