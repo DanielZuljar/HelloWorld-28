@@ -1,4 +1,21 @@
+from data import get_json_data
 
+
+def read_hero_stats(chosen_character_name):
+    data_dict = get_json_data("data.json")
+    hero_dict = data_dict["characters"]
+
+    for hero in hero_dict:
+        if hero["name"] == chosen_character_name:
+            return hero["stats"]
+
+def read_enemy_stats(enemy_name):
+    data_dict = get_json_data("data.json")
+    enemy_dict = data_dict["enemies"]
+
+    for enemy in enemy_dict:
+        if enemy["name"] == enemy_name:
+            return enemy["stats"]
 
 def fight_enemy(stats_hero, stats_enemy):
     score_hero = int(stats_hero["attack"]) * int(stats_hero["health"]) / int(stats_enemy["defense"])
