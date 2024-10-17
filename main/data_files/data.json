@@ -1,722 +1,802 @@
 {
-    "weapons": [
-        {
-            "id": 1,
-            "name": "Sting",
-            "description": "The sword used by our favorite protaganist; Bilbo Baggings.",
-            "type": "sword",
-            "health": 0,
-            "attack": 5,
-            "defense": 0
-        },
-        {
-            "id": 2,
-            "name": "Longbow",
-            "description": "The bow used by most elves. Stealthy and powerful",
-            "type": "bow",
-            "health": 0,
-            "attack": 5,
-            "defense": 0
-        },
-        {
-            "id": 3,
-            "name": "Gandalfs Staff",
-            "description": "You shall not pass! The most iconic staff known to man, use it carefully.",
-            "type": "staff",
-            "health": 0,
-            "attack": 5,
-            "defense": 0
-        },
-        {
-            "id": 4,
-            "name": "Rohirrim Shield",
-            "description": "Shield used by the Rohirrim. Gives defense bonus!",
-            "type": "shield",
-            "health": 0,
-            "attack": 0,
-            "defense": 4
-        },
-        {
-            "id": 5,
-            "name": "Extra health",
-            "description": "Gives extra HP bonus, useful for character with less HP",
-            "type": "sword",
-            "health": 5,
-            "attack": 0,
-            "defense": 0
-        }
-    ],
-    "characters": [
-        {
-            "id": 1,
-            "name": "Frodo Baggings",
-            "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
-            "species": "Hobbit",
-            "stats": {
-                "health": 18,
-                "attack": 12,
-                "defense": 12
-            }
-        },
-        {
-            "id": 2,
-            "name": "Gandalf the Grey",
-            "description": "A wise and powerful wizard, known for his renowned knowledge of ancient lore and magical fireworks.",
-            "species": "Istari",
-            "stats": {
-                "health": 20,
-                "attack": 13,
-                "defense": 10
-            }
-        },
-        {
-            "id": 3,
-            "name": "Smeagol",
-            "description": "My precious... Also known as Gollum, Smeagol is a hobbit who has been corrupted by the ring of power for eternity.",
-            "species": "Hobbit",
-            "stats": {
-                "health": 12,
-                "attack": 15,
-                "defense": 9
-            }
-        },
-        {
-            "id": 4,
-            "name": "Legolas",
-            "description": "A skilled Elven warrior from the Woodland Realm, known for his grace, agility, and keen archery skills.",
-            "species": "Elf",
-            "stats": {
-                "health": 15,
-                "attack": 13,
-                "defense": 11
-            }
-        },
-        {
-            "id": 5,
-            "name": "Gimli",
-            "description": "The mighty dwarf! Full of courage, built like a powerhouse, nobody gets in his way!",
-            "species": "Dwarf",
-            "stats": {
-                "health": 17,
-                "attack": 10,
-                "defense": 15
-            }
-        },
-        {
-            "id": 6,
-            "name": "test",
-            "description": "test",
-            "species": "Dwarf",
-            "stats": {
-                "health": 15,
-                "attack": 13,
-                "defense": 11
-            }
-        }
-    ],
-    "enemies": [
-        {
-            "id": 1,
-            "name": "Nazgul",
-            "description": "The Nazgul are undead servants of Sauron.mThey are feared for their invisibility, terror, and loyalty to evil.",
-            "species": "Servant",
-            "stats": {
-                "health": 20,
-                "attack": 12,
-                "defense": 10
-            }
-        },
-        {
-            "id": 2,
-            "name": "Saruman",
-            "description": "Once Gandalfs ally, Saruman has become corrupted by the desire for the ring of power. Loyal to Sauron, he seeks the one ring for himself.",
-            "species": "Ainur",
-            "stats": {
-                "health": 20,
-                "attack": 13,
-                "defense": 10
-            }
-        },
-        {
-            "id": 3,
-            "name": "Bert-Jan",
-            "description": "Powerful cave troll, also very scary looking.",
-            "species": "Troll",
-            "stats": {
-                "health": 25,
-                "attack": 12,
-                "defense": 14
-            }
-        },
-        {
-            "id": 4,
-            "name": "Spider",
-            "description": "",
-            "species": "spider",
-            "stats": {
-                "health": 10,
-                "attack": 18,
-                "defense": 4
-            }
-        }
-    ],
-    "story_data": {
-        "story_1": {
-            "choices": [
-                {
-                    "id": 1,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "What is this great danger?",
-                            "response": ""
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "long time no see",
-                            "response": [
-                                "Elrond: there is no time for that"
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "{selected character} is on a mysterious and deadly mission for the elves of Rivendell.",
-                        "Elrond: Greetings {selected character}, the timing could not be better. Rivendell is in great danger and needs your help."
-                    ]
-                },
-                {
-                    "id": 2,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "So what is the plan.",
-                            "response": ""
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Calm down Elrond.",
-                            "response": [
-                                "Elrond: Indeed, there is no time for that."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "Elrond: This great danger I was talking about... They are the Nazgul.",
-                        "Elrond: The Nazgul are former ring bearers and now slaves of Sauron. ",
-                        "Elrond: They believe that the ring of power is in Rivendell.",
-                        "Elrond: If that stupid hobbit just did not put on that ring",
-                        "Elrond: even better, why did he show up anyway."
-                    ]
-                },
-                {
-                    "id": 3,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "I choose the sword.",
-                            "response": [
-                                "excellent choice"
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "I choose the bow.",
-                            "response": [
-                                "excellent choice"
-                            ]
-                        },
-                        "option3": {
-                            "decision_value": 1,
-                            "text": "I choose the staff.",
-                            "response": [
-                                "excellent choice"
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "Elrond: You need to lure them away from Rivendell.",
-                        "Elrond: So... it is suicide.",
-                        "Elrond: But do not worry you can take a few Items with you. First a weapon."
-                    ]
-                },
-                {
-                    "id": 4,
-                    "options": {
-                        "option1": {
-                            "battle": true,
-                            "enemies": [
-                                "nazgul"
-                            ],
-                            "decision_value": 1,
-                            "text": "Yes",
-                            "response": "",
-                            "win_response": [
-                                "you tell everything to Erlond everything and that you managed to win thanks to {item}",
-                                "Erlond: Good to see that you made it back in one piece. Thank you so much. Rivendell in debt to you."
-                            ],
-                            "lose_response": [
-                                "You lost the fight and were taken by the Nazgul"
-                            ]
-                        },
-                        "option2": {
-                            "text": "No",
-                            "decision_value": 1,
-                            "response": [
-                                "You were spotted by the Nazgul and were taken."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "Elrond: good luck with the mission",
-                        "you spotted the Nazgul do you want to fight?"
-                    ]
-                }
-            ]
-        },
-        "story_2": {
-            "choices": [
-                {
-                    "id": 1,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Examine the surroundings for danger.",
-                            "response": ""
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Try to move quietly through the woods.",
-                            "response": [
-                                "You begin to move carefully, every step deliberate."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "{selected character} finds themselves in the dark and twisted forest of Mirkwood. The thick canopy above blocks out the sun, making it difficult to see the path ahead.",
-                        "A rustling sound nearby puts you on edge as you realize this place is crawling with dangers."
-                    ]
-                },
-                {
-                    "id": 2,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Head toward the distant light.",
-                            "response": [
-                                "You walk toward a faint glow ahead, hoping it\u00e2\u20ac\u2122s a way out."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Stay and try to find a defensible position.",
-                            "response": [
-                                "You look for shelter, realizing it might be safer to remain hidden for now."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "The light from the distance seems inviting, but every step you take in Mirkwood feels like it could lead you deeper into its web of danger.",
-                        "You notice strange movements in the shadows\u00e2\u20ac\u201dthere could be reclusive creatures lurking nearby."
-                    ]
-                },
-                {
-                    "id": 3,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Call out for help.",
-                            "response": [
-                                "You call out, hoping someone might hear you."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Keep moving silently.",
-                            "response": [
-                                "You remain quiet, slipping through the trees with caution."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "You feel a growing sense of dread. The silence is suffocating, broken only by your own breathing.",
-                        "Suddenly, you hear voices in the distance. They seem elven. Could it be someone familiar?"
-                    ]
-                },
-                {
-                    "id": 4,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Approach the voices carefully.",
-                            "response": [
-                                "You approach cautiously and see two figures\u00e2\u20ac\u201dLegolas and Tauriel."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Stay hidden and observe.",
-                            "response": [
-                                "You remain hidden, watching the elves from afar."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "As you move toward the voices, you recognize them as elves. One of them is Legolas, and with him is Tauriel, both appearing on high alert.",
-                        "Legolas: 'Stay sharp, Tauriel. The spiders are close.'"
-                    ]
-                },
-                {
-                    "id": 5,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Reveal yourself and ask for help.",
-                            "response": [
-                                "Legolas and Tauriel quickly turn to you, surprised but not hostile."
-                            ],
-                            "win_response": [
-                                "Legolas: 'You're lucky we found you. This forest is dangerous.'",
-                                "Tauriel: 'The spiders are hunting tonight. We need to move quickly.'"
-                            ],
-                            "lose_response": [
-                                "Before you can speak, giant spiders descend from the trees and overwhelm you."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Stay hidden.",
-                            "response": [
-                                "You stay hidden, but the spiders are drawing nearer. You might not be able to avoid them for long."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "Legolas and Tauriel seem focused on something else\u00e2\u20ac\u201dthe threat of the spiders that lurk deeper within the forest.",
-                        "Do you reveal yourself and ask for their aid, or continue hiding?"
-                    ]
-                },
-                {
-                    "id": 6,
-                    "options": {
-                        "option1": {
-                            "battle": true,
-                            "enemies": [
-                                "spider"
-                            ],
-                            "decision_value": 1,
-                            "text": "Fight alongside Legolas and Tauriel.",
-                            "response": [
-                                "You draw your weapon and stand with the elves as the spiders attack."
-                            ],
-                            "win_response": [
-                                "You manage to fight off the giant spiders with the help of Legolas and Tauriel.",
-                                "Tauriel: 'You fought well. We must move swiftly to escape this place.'"
-                            ],
-                            "lose_response": [
-                                "Despite your best efforts, the spiders overwhelm you, and you are caught in their web."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Run away and try to escape on your own.",
-                            "response": [
-                                "You turn and run, hoping to outrun the spiders. But the forest closes in around you."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "The trees above shake as massive spiders descend. Legolas and Tauriel prepare for battle, but the odds are not in their favor.",
-                        "Will you join the fight, or flee while you still have a chance?"
-                    ]
-                },
-                {
-                    "id": 7,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Follow Legolas and Tauriel to safety.",
-                            "response": [
-                                "You follow the elves, trusting their knowledge of Mirkwood."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Try to find your own way out.",
-                            "response": [
-                                "You decide to separate from the elves, hoping to find your own path out of Mirkwood."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "After the battle, Legolas motions for you to follow.",
-                        "Legolas: 'We know a way out of this cursed forest. Stay close if you want to survive.'"
-                    ]
-                },
-                {
-                    "id": 8,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Make it to Esgaroth safely.",
-                            "response": [
-                                "You and the elves reach the safety of Esgaroth, leaving the horrors of Mirkwood behind."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Get caught by spiders and become their prey.",
-                            "response": [
-                                "Unfortunately, the spiders catch up with you, and you are soon wrapped in their webs, never to be seen again."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "After what feels like an eternity, the edge of Mirkwood comes into view, and beyond it, the shimmering waters of Long Lake and the town of Esgaroth.",
-                        "But the forest still holds many dangers, and the spiders may still be on your trail."
-                    ]
-                }
-            ]
-        },
-        "story_3": {
-            "choices": [
-                {
-                    "id": 1,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Introduce yourself to Treebeard.",
-                            "response": ""
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Try to sneak past the Ents.",
-                            "response": [
-                                "You move quietly, but the Ents are aware of your presence."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "{selected character} stands amidst the ancient trees of Fangorn, seeking the wise Ents to rally against Saruman's tyranny.",
-                        "A deep, rumbling voice calls out, 'Who goes there? Identify yourself!'"
-                    ]
-                },
-                {
-                    "id": 2,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Explain the threat of Saruman.",
-                            "response": ""
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Dismiss the Ents' concerns.",
-                            "response": [
-                                "You brush aside their worries, thinking they don't understand the danger."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "Treebeard, the oldest of the Ents, listens intently, his bark-like skin shifting in the dim light.",
-                        "Treebeard: 'Speak your mind, young one. What troubles your heart?'"
-                    ]
-                },
-                {
-                    "id": 3,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Appeal to the Ents' sense of duty.",
-                            "response": [
-                                "You remind them of their role as guardians of the forest."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Promise them riches in exchange for their help.",
-                            "response": [
-                                "You mention gold, but the Ents are unimpressed."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "The Ents ponder your words, their eyes glimmering with ancient wisdom.",
-                        "Treebeard: 'We have long slumbered, but this Saruman\u00e2\u20ac\u00a6 he has no respect for the forest.'"
-                    ]
-                },
-                {
-                    "id": 4,
-                    "options": {
-                        "option1": {
-                            "battle": true,
-                            "enemies": [
-                                "grima"
-                            ],
-                            "decision_value": 1,
-                            "text": "Confront Gr\u00c3\u00adma Wormtongue together.",
-                            "response": [
-                                "The Ents agree to assist you in confronting Saruman's minion."
-                            ],
-                            "win_response": [
-                                "You defeat Gr\u00c3\u00adma, and the Ents rally behind you.",
-                                "Treebeard: 'Now we shall march to Isengard!'"
-                            ],
-                            "lose_response": [
-                                "Gr\u00c3\u00adma escapes, warning Saruman of your intentions."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Wait and observe Gr\u00c3\u00adma's actions.",
-                            "response": [
-                                "You hesitate, and Gr\u00c3\u00adma gets the chance to escape."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "As you discuss your plan, a sneaky figure slinks through the shadows\u00e2\u20ac\u201dit's Gr\u00c3\u00adma Wormtongue.",
-                        "Treebeard: 'We must act swiftly, for he is a vile creature.'"
-                    ]
-                },
-                {
-                    "id": 5,
-                    "options": {
-                        "option1": {
-                            "battle": true,
-                            "enemy": [
-                                "bert-jan"
-                            ],
-                            "decision_value": 1,
-                            "text": "Launch a surprise attack on Bert-Jan.",
-                            "response": [
-                                "You and the Ents spring into action."
-                            ],
-                            "win_response": [
-                                "Bert-Jan is captured, and you gain the trust of the Ents.",
-                                "Treebeard: 'You have proven your worth, young one.'"
-                            ],
-                            "lose_response": [
-                                "The ambush fails, and Bert-Jan escapes again."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Try to reason with Bert-Jan.",
-                            "response": [
-                                "You attempt diplomacy, but he mocks your efforts."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "With Isengard nearby, the time for hesitation is over.",
-                        "Treebeard: 'The time for words has passed. We shall show him the power of the Ents!'"
-                    ]
-                },
-                {
-                    "id": 6,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Rally the Ents for a march on Isengard.",
-                            "response": [
-                                "You encourage the Ents to prepare for battle."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Suggest they go back to sleep.",
-                            "response": [
-                                "You suggest resting, but the Ents are roused by the thought of Saruman."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "With Gr\u00c3\u00adma dealt with, the Ents seem ready to act.",
-                        "Treebeard: 'Isengard must answer for its crimes!'"
-                    ]
-                },
-                {
-                    "id": 7,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Lead the Ents into battle.",
-                            "response": [
-                                "You take the lead as the Ents march toward Isengard."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Stay back and let the Ents handle it.",
-                            "response": [
-                                "You remain hidden, hoping for a peaceful resolution."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "The ground shakes with the march of the Ents as they prepare to confront Saruman.",
-                        "Treebeard: 'Onward, to Isengard!'"
-                    ]
-                },
-                {
-                    "id": 8,
-                    "options": {
-                        "option1": {
-                            "battle": false,
-                            "decision_value": 1,
-                            "text": "Confront Saruman together with the Ents.",
-                            "response": [
-                                "You reach Isengard, ready to face Saruman."
-                            ]
-                        },
-                        "option2": {
-                            "battle": false,
-                            "decision_value": -1,
-                            "text": "Fail to convince the Ents to act.",
-                            "response": [
-                                "Without your leadership, the Ents hesitate, and Saruman remains undisturbed."
-                            ]
-                        }
-                    },
-                    "dialogue": [
-                        "As you arrive at Isengard, you feel the weight of the Ents' expectations.",
-                        "Treebeard: 'Let us show Saruman the strength of the forest!'"
-                    ]
-                }
-            ]
-        }
+  "weapons": [
+    {
+      "id": 1,
+      "name": "Sting",
+      "description": "The sword used by our favorite protaganist; Bilbo Baggings.",
+      "type": "sword",
+      "health": 0,
+      "attack": 5,
+      "defense": 0
+    },
+    {
+      "id": 2,
+      "name": "Longbow",
+      "description": "The bow used by most elves. Stealthy and powerful",
+      "type": "bow",
+      "health": 0,
+      "attack": 5,
+      "defense": 0
+    },
+    {
+      "id": 3,
+      "name": "Gandalfs Staff",
+      "description": "You shall not pass! The most iconic staff known to man, use it carefully.",
+      "type": "staff",
+      "health": 0,
+      "attack": 5,
+      "defense": 0
+    },
+    {
+      "id": 4,
+      "name": "Rohirrim Shield",
+      "description": "Shield used by the Rohirrim. Gives defense bonus!",
+      "type": "shield",
+      "health": 0,
+      "attack": 0,
+      "defense": 4
+    },
+    {
+      "id": 5,
+      "name": "Extra health",
+      "description": "Gives extra HP bonus, useful for character with less HP",
+      "type": "sword",
+      "health": 5,
+      "attack": 0,
+      "defense": 0
     }
+  ],
+  "characters": [
+    {
+      "id": 1,
+      "name": "Frodo Baggings",
+      "description": "The ring-bearer that had the difficult task of destroying the ring of power.",
+      "species": "Hobbit",
+      "stats": {
+        "health": 18,
+        "attack": 12,
+        "defense": 12
+      }
+    },
+    {
+      "id": 2,
+      "name": "Gandalf the Grey",
+      "description": "A wise and powerful wizard, known for his renowned knowledge of ancient lore and magical fireworks.",
+      "species": "Istari",
+      "stats": {
+        "health": 20,
+        "attack": 13,
+        "defense": 10
+      }
+    },
+    {
+      "id": 3,
+      "name": "Smeagol",
+      "description": "My precious... Also known as Gollum, Smeagol is a hobbit who has been corrupted by the ring of power for eternity.",
+      "species": "Hobbit",
+      "stats": {
+        "health": 12,
+        "attack": 15,
+        "defense": 9
+      }
+    },
+    {
+      "id": 4,
+      "name": "Legolas",
+      "description": "A skilled Elven warrior from the Woodland Realm, known for his grace, agility, and keen archery skills.",
+      "species": "Elf",
+      "stats": {
+        "health": 15,
+        "attack": 13,
+        "defense": 11
+      }
+    },
+    {
+      "id": 5,
+      "name": "Gimli",
+      "description": "The mighty dwarf! Full of courage, built like a powerhouse, nobody gets in his way!",
+      "species": "Dwarf",
+      "stats": {
+        "health": 17,
+        "attack": 10,
+        "defense": 15
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": 1,
+      "name": "Nazgul",
+      "description": "The Nazgul are undead servants of Sauron.mThey are feared for their invisibility, terror, and loyalty to evil.",
+      "species": "Servant",
+      "stats": {
+        "health": 20,
+        "attack": 12,
+        "defense": 10
+      }
+    },
+    {
+      "id": 2,
+      "name": "Saruman",
+      "description": "Once Gandalfs ally, Saruman has become corrupted by the desire for the ring of power. Loyal to Sauron, he seeks the one ring for himself.",
+      "species": "Ainur",
+      "stats": {
+        "health": 20,
+        "attack": 13,
+        "defense": 10
+      }
+    },
+    {
+      "id": 3,
+      "name": "Bert-Jan",
+      "description": "Powerful cave troll, also very scary looking.",
+      "species": "Troll",
+      "stats": {
+        "health": 25,
+        "attack": 12,
+        "defense": 14
+      }
+    },
+    {
+      "id": 4,
+      "name": "Spider",
+      "description": "",
+      "species": "spider",
+      "stats": {
+        "health": 10,
+        "attack": 18,
+        "defense": 4
+      }
+    }
+  ],
+  "story_data": {
+    "story_1": {
+      "title": "Adventure in Rivendell",
+      "start": "Your character finds themselves in Rivendell and gets involved in a mysterious quest.",
+      "choices": [
+        {
+          "id": 1,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Explore the gardens of Rivendell for clues.",
+              "response": [
+                "You walk through the beautiful gardens, but the peace seems superficial."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Go straight to Elrond's council chamber.",
+              "response": [
+                "You decide not to waste time and head directly to the council chamber."
+              ]
+            }
+          },
+          "dialogue": [
+            "Rivendell radiates peace and wisdom, but you feel that something is in the air. There is a sense of looming danger you can’t ignore."
+          ]
+        },
+        {
+          "id": 2,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Speak with Arwen for more information.",
+              "response": [
+                "Arwen listens carefully and shares her concerns about the Nazgûl's growing influence."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Investigate the nearby woods for unusual activity.",
+              "response": [
+                "You head into the nearby woods, sensing that something dark lurks in the shadows."
+              ]
+            }
+          },
+          "dialogue": [
+            "There’s a feeling of unrest among the elves, and you notice Arwen watching you from a distance. The forest surrounding Rivendell seems eerily quiet."
+          ]
+        },
+        {
+          "id": 3,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Confront the suspicious figure in the woods.",
+              "response": [
+                "You move toward the figure, but as you approach, it disappears into the shadows."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Return to Rivendell and report the sighting.",
+              "response": [
+                "You quickly return to Rivendell and report what you saw to Elrond."
+              ]
+            }
+          },
+          "dialogue": [
+            "You spot a shadowy figure moving through the woods. Could this be connected to the Nazgûl's plans?"
+          ]
+        },
+        {
+          "id": 4,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Meet with Elrond to discuss the Nazgûl threat.",
+              "response": [
+                "Elrond listens gravely to your report, his expression serious. 'The Nazgûl are growing bolder.'"
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to investigate the enemy's movements on your own.",
+              "response": [
+                "You decide to act on your own, heading out of Rivendell to investigate, but danger may be closer than you think."
+              ]
+            }
+          },
+          "dialogue": [
+            "Elrond: 'We must act swiftly if we are to stop the Nazgûl’s plans. The safety of Rivendell and Middle-earth is at stake.'"
+          ]
+        },
+        {
+          "id": 5,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Join a scouting party led by Arwen to track the Nazgûl.",
+              "response": [
+                "You join Arwen and a group of elves as they prepare to scout the Nazgûl's movements."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay behind and try to gather more intelligence in Rivendell.",
+              "response": [
+                "You stay behind, hoping to gather more information from those within Rivendell."
+              ]
+            }
+          },
+          "dialogue": [
+            "Arwen: 'We can’t wait for the enemy to come to us. We must take the fight to them.'"
+          ]
+        },
+        {
+          "id": 6,
+          "options": {
+            "option1": {
+              "battle": true,
+              "enemies": [
+                "Nazgûl"
+              ],
+              "decision_value": 1,
+              "text": "Engage in battle with the Nazgûl when they appear.",
+              "response": [
+                "You draw your sword and face the terrifying shadow of the Nazgûl."
+              ],
+              "win_response": [
+                "You and the elves manage to drive the Nazgûl back, but you know this is only the beginning."
+              ],
+              "lose_response": [
+                "The Nazgûl’s power is too great, and you are overwhelmed. Their cold hands take hold of you as everything fades to darkness."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Retreat and try to evade the Nazgûl.",
+              "response": [
+                "You retreat into the woods, trying to lose the Nazgûl in the thick trees."
+              ]
+            }
+          },
+          "dialogue": [
+            "The shadows seem to shift and grow darker as the Nazgûl emerge, their presence chilling the very air."
+          ]
+        },
+        {
+          "id": 7,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Escape with Arwen to safety.",
+              "response": [
+                "You flee with Arwen, her guidance helping you avoid the Nazgûl's pursuit."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to find another route out of the forest.",
+              "response": [
+                "You separate from Arwen, hoping to find another way out, but the forest is dark and full of dangers."
+              ]
+            }
+          },
+          "dialogue": [
+            "The Nazgûl are relentless, and you realize that staying any longer would be fatal. Arwen urges you to follow her to safety."
+          ]
+        },
+        {
+          "id": 8,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Return to Rivendell with vital information.",
+              "response": [
+                "You make it back to Rivendell, bringing crucial information about the Nazgûl's plans."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Get captured by the Nazgûl and fail the quest.",
+              "response": [
+                "The Nazgûl catch up to you, and you are captured, your mission a failure."
+              ]
+            }
+          },
+          "dialogue": [
+            "After a harrowing journey, Rivendell finally comes into view, but the Nazgûl are not far behind."
+          ]
+        }
+      ],
+      "good_ending": "You successfully complete the quest and return to Rivendell with important information.",
+      "bad_ending": "You are captured by the Nazgûl, and the quest ends in failure."
+    },
+    "story_2": {
+      "choices": [
+        {
+          "id": 1,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Examine the surroundings for danger.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to move quietly through the woods.",
+              "response": [
+                "You begin to move carefully, every step deliberate."
+              ]
+            }
+          },
+          "dialogue": [
+            "{selected character} finds themselves in the dark and twisted forest of Mirkwood. The thick canopy above blocks out the sun, making it difficult to see the path ahead.",
+            "A rustling sound nearby puts you on edge as you realize this place is crawling with dangers."
+          ]
+        },
+        {
+          "id": 2,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Head toward the distant light.",
+              "response": [
+                "You walk toward a faint glow ahead, hoping it\u00e2\u20ac\u2122s a way out."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay and try to find a defensible position.",
+              "response": [
+                "You look for shelter, realizing it might be safer to remain hidden for now."
+              ]
+            }
+          },
+          "dialogue": [
+            "The light from the distance seems inviting, but every step you take in Mirkwood feels like it could lead you deeper into its web of danger.",
+            "You notice strange movements in the shadows\u00e2\u20ac\u201dthere could be reclusive creatures lurking nearby."
+          ]
+        },
+        {
+          "id": 3,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Call out for help.",
+              "response": [
+                "You call out, hoping someone might hear you."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Keep moving silently.",
+              "response": [
+                "You remain quiet, slipping through the trees with caution."
+              ]
+            }
+          },
+          "dialogue": [
+            "You feel a growing sense of dread. The silence is suffocating, broken only by your own breathing.",
+            "Suddenly, you hear voices in the distance. They seem elven. Could it be someone familiar?"
+          ]
+        },
+        {
+          "id": 4,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Approach the voices carefully.",
+              "response": [
+                "You approach cautiously and see two figures\u00e2\u20ac\u201dLegolas and Tauriel."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay hidden and observe.",
+              "response": [
+                "You remain hidden, watching the elves from afar."
+              ]
+            }
+          },
+          "dialogue": [
+            "As you move toward the voices, you recognize them as elves. One of them is Legolas, and with him is Tauriel, both appearing on high alert.",
+            "Legolas: 'Stay sharp, Tauriel. The spiders are close.'"
+          ]
+        },
+        {
+          "id": 5,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Reveal yourself and ask for help.",
+              "response": [
+                "Legolas and Tauriel quickly turn to you, surprised but not hostile."
+              ],
+              "win_response": [
+                "Legolas: 'You're lucky we found you. This forest is dangerous.'",
+                "Tauriel: 'The spiders are hunting tonight. We need to move quickly.'"
+              ],
+              "lose_response": [
+                "Before you can speak, giant spiders descend from the trees and overwhelm you."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay hidden.",
+              "response": [
+                "You stay hidden, but the spiders are drawing nearer. You might not be able to avoid them for long."
+              ]
+            }
+          },
+          "dialogue": [
+            "Legolas and Tauriel seem focused on something else\u00e2\u20ac\u201dthe threat of the spiders that lurk deeper within the forest.",
+            "Do you reveal yourself and ask for their aid, or continue hiding?"
+          ]
+        },
+        {
+          "id": 6,
+          "options": {
+            "option1": {
+              "battle": true,
+              "enemies": [
+                "spider"
+              ],
+              "decision_value": 1,
+              "text": "Fight alongside Legolas and Tauriel.",
+              "response": [
+                "You draw your weapon and stand with the elves as the spiders attack."
+              ],
+              "win_response": [
+                "You manage to fight off the giant spiders with the help of Legolas and Tauriel.",
+                "Tauriel: 'You fought well. We must move swiftly to escape this place.'"
+              ],
+              "lose_response": [
+                "Despite your best efforts, the spiders overwhelm you, and you are caught in their web."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Run away and try to escape on your own.",
+              "response": [
+                "You turn and run, hoping to outrun the spiders. But the forest closes in around you."
+              ]
+            }
+          },
+          "dialogue": [
+            "The trees above shake as massive spiders descend. Legolas and Tauriel prepare for battle, but the odds are not in their favor.",
+            "Will you join the fight, or flee while you still have a chance?"
+          ]
+        },
+        {
+          "id": 7,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Follow Legolas and Tauriel to safety.",
+              "response": [
+                "You follow the elves, trusting their knowledge of Mirkwood."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to find your own way out.",
+              "response": [
+                "You decide to separate from the elves, hoping to find your own path out of Mirkwood."
+              ]
+            }
+          },
+          "dialogue": [
+            "After the battle, Legolas motions for you to follow.",
+            "Legolas: 'We know a way out of this cursed forest. Stay close if you want to survive.'"
+          ]
+        },
+        {
+          "id": 8,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Make it to Esgaroth safely.",
+              "response": [
+                "You and the elves reach the safety of Esgaroth, leaving the horrors of Mirkwood behind."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Get caught by spiders and become their prey.",
+              "response": [
+                "Unfortunately, the spiders catch up with you, and you are soon wrapped in their webs, never to be seen again."
+              ]
+            }
+          },
+          "dialogue": [
+            "After what feels like an eternity, the edge of Mirkwood comes into view, and beyond it, the shimmering waters of Long Lake and the town of Esgaroth.",
+            "But the forest still holds many dangers, and the spiders may still be on your trail."
+          ]
+        }
+      ]
+    },
+    "story_3": {
+      "choices": [
+        {
+          "id": 1,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Introduce yourself to Treebeard.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to sneak past the Ents.",
+              "response": [
+                "You move quietly, but the Ents are aware of your presence."
+              ]
+            }
+          },
+          "dialogue": [
+            "{selected character} stands amidst the ancient trees of Fangorn, seeking the wise Ents to rally against Saruman's tyranny.",
+            "A deep, rumbling voice calls out, 'Who goes there? Identify yourself!'"
+          ]
+        },
+        {
+          "id": 2,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Explain the threat of Saruman.",
+              "response": ""
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Dismiss the Ents' concerns.",
+              "response": [
+                "You brush aside their worries, thinking they don't understand the danger."
+              ]
+            }
+          },
+          "dialogue": [
+            "Treebeard, the oldest of the Ents, listens intently, his bark-like skin shifting in the dim light.",
+            "Treebeard: 'Speak your mind, young one. What troubles your heart?'"
+          ]
+        },
+        {
+          "id": 3,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Appeal to the Ents' sense of duty.",
+              "response": [
+                "You remind them of their role as guardians of the forest."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Promise them riches in exchange for their help.",
+              "response": [
+                "You mention gold, but the Ents are unimpressed."
+              ]
+            }
+          },
+          "dialogue": [
+            "The Ents ponder your words, their eyes glimmering with ancient wisdom.",
+            "Treebeard: 'We have long slumbered, but this Saruman\u00e2\u20ac\u00a6 he has no respect for the forest.'"
+          ]
+        },
+        {
+          "id": 4,
+          "options": {
+            "option1": {
+              "battle": true,
+              "enemies": [
+                "grima"
+              ],
+              "decision_value": 1,
+              "text": "Confront Gr\u00c3\u00adma Wormtongue together.",
+              "response": [
+                "The Ents agree to assist you in confronting Saruman's minion."
+              ],
+              "win_response": [
+                "You defeat Gr\u00c3\u00adma, and the Ents rally behind you.",
+                "Treebeard: 'Now we shall march to Isengard!'"
+              ],
+              "lose_response": [
+                "Gr\u00c3\u00adma escapes, warning Saruman of your intentions."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Wait and observe Gr\u00c3\u00adma's actions.",
+              "response": [
+                "You hesitate, and Gr\u00c3\u00adma gets the chance to escape."
+              ]
+            }
+          },
+          "dialogue": [
+            "As you discuss your plan, a sneaky figure slinks through the shadows\u00e2\u20ac\u201dit's Gr\u00c3\u00adma Wormtongue.",
+            "Treebeard: 'We must act swiftly, for he is a vile creature.'"
+          ]
+        },
+        {
+          "id": 5,
+          "options": {
+            "option1": {
+              "battle": true,
+              "enemy": [
+                "bert-jan"
+              ],
+              "decision_value": 1,
+              "text": "Launch a surprise attack on Bert-Jan.",
+              "response": [
+                "You and the Ents spring into action."
+              ],
+              "win_response": [
+                "Bert-Jan is captured, and you gain the trust of the Ents.",
+                "Treebeard: 'You have proven your worth, young one.'"
+              ],
+              "lose_response": [
+                "The ambush fails, and Bert-Jan escapes again."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Try to reason with Bert-Jan.",
+              "response": [
+                "You attempt diplomacy, but he mocks your efforts."
+              ]
+            }
+          },
+          "dialogue": [
+            "With Isengard nearby, the time for hesitation is over.",
+            "Treebeard: 'The time for words has passed. We shall show him the power of the Ents!'"
+          ]
+        },
+        {
+          "id": 6,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Rally the Ents for a march on Isengard.",
+              "response": [
+                "You encourage the Ents to prepare for battle."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Suggest they go back to sleep.",
+              "response": [
+                "You suggest resting, but the Ents are roused by the thought of Saruman."
+              ]
+            }
+          },
+          "dialogue": [
+            "With Gr\u00c3\u00adma dealt with, the Ents seem ready to act.",
+            "Treebeard: 'Isengard must answer for its crimes!'"
+          ]
+        },
+        {
+          "id": 7,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Lead the Ents into battle.",
+              "response": [
+                "You take the lead as the Ents march toward Isengard."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Stay back and let the Ents handle it.",
+              "response": [
+                "You remain hidden, hoping for a peaceful resolution."
+              ]
+            }
+          },
+          "dialogue": [
+            "The ground shakes with the march of the Ents as they prepare to confront Saruman.",
+            "Treebeard: 'Onward, to Isengard!'"
+          ]
+        },
+        {
+          "id": 8,
+          "options": {
+            "option1": {
+              "battle": false,
+              "decision_value": 1,
+              "text": "Confront Saruman together with the Ents.",
+              "response": [
+                "You reach Isengard, ready to face Saruman."
+              ]
+            },
+            "option2": {
+              "battle": false,
+              "decision_value": -1,
+              "text": "Fail to convince the Ents to act.",
+              "response": [
+                "Without your leadership, the Ents hesitate, and Saruman remains undisturbed."
+              ]
+            }
+          },
+          "dialogue": [
+            "As you arrive at Isengard, you feel the weight of the Ents' expectations.",
+            "Treebeard: 'Let us show Saruman the strength of the forest!'"
+          ]
+        }
+      ]
+    }
+  }
 }

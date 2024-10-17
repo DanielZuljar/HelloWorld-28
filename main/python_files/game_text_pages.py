@@ -3,9 +3,20 @@ from tkinter import *
 from save_file_function import *
 from data import *
 from battle_functions import *
+from settings_functions import return_to_main_menu
 
 story = ""
 choice_value = 0
+
+
+def add_back_to_main_menu_button(root, fontsize):
+    from main import main_menu
+    back_button_frame = Frame(root)
+    back_button_frame.place(relx=0.95, rely=0.05, anchor='ne')
+
+    back_button = Button(back_button_frame, text="Back to Main Menu", padx=10, pady=5,
+                         command=lambda: main_menu(root, fontsize))
+    back_button.pack()
 
 
 def run_story(root, story_number, character, fontsize):
@@ -28,6 +39,7 @@ def run_story(root, story_number, character, fontsize):
     for i in data["characters"]:
         if i["name"] == character:
             character_dict = i
+    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
     progress_story(root, story_choices, starting_choice_index, story_number, character_dict, fontsize)
 
 
@@ -64,10 +76,11 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
     for widget in root.winfo_children():
         widget.destroy()
 
-    button_frame = Frame(root)
-    button_frame.place(relx=0.5, rely=0.15, anchor='n')
+    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
 
     if choice_index < len(story_choices):
+        button_frame = Frame(root)
+        button_frame.place(relx=0.5, rely=0.15, anchor='n')
         next_button = Button(button_frame, text="Next", padx=50, pady=20,
                              command=lambda: progress_story(root, story_choices, choice_index, story_number, character,
                                                             fontsize))
@@ -80,6 +93,8 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
                 fontsize):
     for widget in root.winfo_children():
         widget.destroy()
+
+    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
 
     choice_frame = Frame(root)
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
@@ -104,6 +119,8 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
                   character, fontsize):
     for widget in root.winfo_children():
         widget.destroy()
+
+    add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
 
     choice_frame = Frame(root)
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
