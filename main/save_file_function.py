@@ -22,13 +22,13 @@ def load(character, story_number):
                 if save.get("current_story") == story_number and save.get("character"):
                     print(
                         f"Save found for story {story_number} with character: {save['character']}. Continuing with save.")
-                    return save  # Return the found save data
+                    return save
 
         print(f"No valid save for story {story_number}. Starting new save.")
-        return start_new_save(character, story_number)  # Return new save data
+        return start_new_save(character, story_number)
     else:
         print("No save file found. Starting new save.")
-        return start_new_save(character, story_number)  # Return new save data
+        return start_new_save(character, story_number)
 
 
 def start_new_save(character, story_number):
@@ -37,10 +37,10 @@ def start_new_save(character, story_number):
         "character": selected_character,
         "inventory": [],
         "current_story": story_number,
-        "choice_moment_id": 0,  # Starting point for a new game
+        "choice_moment_id": 0,
         "choice_value": 0
     }
-    update_save_file(new_save_data)  # Save the new game state
+    update_save_file(new_save_data)
     return new_save_data
 
 
