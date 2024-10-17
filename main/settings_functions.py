@@ -1,5 +1,5 @@
 from tkinter import *
-from admin_functions import create_admin_password_screen
+
 import pygame
 
 
@@ -30,6 +30,12 @@ def return_to_main_menu(root, fontsize, volume):
     update_settings_save(fontsize, volume)
     main_menu(root, fontsize)
 
+def open_admin_settings(root, fontsize, volume):
+    from admin_functions import create_admin_password_screen
+    update_settings_save(fontsize, volume)
+    create_admin_password_screen(root, fontsize, volume)
+
+
 
 def create_settings_menu(root, fontsize):
     global sample_text
@@ -57,7 +63,7 @@ def create_settings_menu(root, fontsize):
     sample_text.pack(pady=20)
 
     button_admin_setting = Button(root, text="Enable admin setting", font=("Arial", fontsize),
-                                  command=lambda: create_admin_password_screen(root, fontsize, volume))
+                                  command=lambda: open_admin_settings(root, fontsize, volume))
     button_admin_setting.pack(pady=10)
 
     return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize),
