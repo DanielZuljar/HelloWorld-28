@@ -8,6 +8,7 @@ story = ""
 choice_value = 0
 
 
+#
 def run_story(root, story_number, character):
     json_data = get_json_data("data.json")
     character_dict = {}
@@ -76,9 +77,9 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
     choice_frame = Frame(root)
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
 
-    choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50, bg="blue",
+    choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50,
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number))
-    choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50, bg="blue",
+    choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50,
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number))
 
     choice_1_btn.pack(side=LEFT, padx=10)
@@ -94,11 +95,11 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     choice_frame = Frame(root)
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
 
-    choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50, bg="blue",
+    choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50,
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=125, pady=50, bg="blue",
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number))
-    choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50, bg="blue",
+    choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50,
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option3', story_number))
 
     choice_1_btn.pack(side=LEFT, padx=10)
