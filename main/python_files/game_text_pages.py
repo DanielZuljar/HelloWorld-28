@@ -99,8 +99,7 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
 
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
-    background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width,
-                                                      window_height)
+    background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width, window_height)
     story_background_image_blur = Label(root, image=background_image_during_story)
     story_background_image_blur.image = background_image_during_story
     story_background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
@@ -111,14 +110,33 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
 
     options = story_choices[choice_index]['options']
-    choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50,
+
+    choice1_image_path = options['option1'].get('image', None)
+    choice2_image_path = options['option2'].get('image', None)
+
+    if choice1_image_path:
+        choice1_image = ImageTk.PhotoImage(Image.open(choice1_image_path).resize((400, 400)))
+    else:
+        choice1_image = None
+
+    if choice2_image_path:
+        choice2_image = ImageTk.PhotoImage(Image.open(choice2_image_path).resize((400, 400)))
+    else:
+        choice2_image = None
+
+    choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50, image=choice1_image,
+                          compound='center',
                           bg='green' if options['option1']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
                                                         character, fontsize))
-    choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50,
+    choice_1_btn.image = choice1_image
+
+    choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50, image=choice2_image,
+                          compound='center',
                           bg='green' if options['option2']['decision_value'] > 0 else 'red',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
                                                         character, fontsize))
+    choice_2_btn.image = choice2_image
 
     choice_1_btn.pack(side=LEFT, padx=10)
     choice_2_btn.pack(side=LEFT, padx=10)
