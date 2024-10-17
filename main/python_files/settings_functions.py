@@ -1,7 +1,5 @@
 from tkinter import *
-
 import pygame
-from main import resize_background
 
 
 def update_font_size(font_size):
@@ -41,6 +39,7 @@ def open_admin_settings(root, fontsize, volume):
 
 
 def create_settings_menu(root, fontsize):
+    from main import resize_background
     global sample_text
     global volume_value_label
     for widget in root.winfo_children():

@@ -1,3 +1,4 @@
+import os
 from tkinter import *
 from music import *
 from PIL import Image, ImageTk
@@ -14,8 +15,15 @@ def go_to_story_selection(root, fontsize):
 
 
 def close_application(root):
-    root.destroy()
-
+    global egg_background
+    for widget in root.winfo_children():
+        widget.destroy()
+    root.title("Bye for now!")
+    root.geometry("400x400")
+    egg_background = ImageTk.PhotoImage(Image.open("../Images/bye.png"))
+    labelimg = Label(root, image=egg_background)
+    labelimg.pack()
+    root.after(1500, root.destroy)
 
 def resize_background(image_path, window_width, window_height):
     image = Image.open(image_path)
@@ -49,8 +57,7 @@ def main_menu(root, fontsize):
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
 
-    background_image1 = resize_background("../images/lord_background.png", window_width, window_height)
-
+    background_image1 = resize_background("../Images/lord_background.png", window_width, window_height)
     background_label = Label(root, image=background_image1)
     background_label.image = background_image1
     background_label.place(x=0, y=0, relwidth=1, relheight=1)
