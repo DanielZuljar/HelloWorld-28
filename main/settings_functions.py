@@ -1,5 +1,6 @@
 from tkinter import *
 from main import main_menu
+from admin_functions import create_admin_password_screen
 import pygame
 
 def update_font_size(font_size):
@@ -49,8 +50,8 @@ def create_settings_menu(root, fontsize):
     sample_text = Label(root, text="This is the current font size.", font=("Arial", fontsize))
     sample_text.pack(pady=20)
 
-    admin_setting = Label(root, text="Enable admin setting", font=("Arial", fontsize))
-    admin_setting.pack(pady=10)
+    button_admin_setting = Button(root, text="Enable admin setting", font=("Arial", fontsize), command=lambda: create_admin_password_screen(root, fontsize, volume))
+    button_admin_setting.pack(pady=10)
 
     return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize), command=lambda: return_to_main_menu(root, font_slider.get(), volume_slider.get()))
     return_button.place(x=0, y=0)
