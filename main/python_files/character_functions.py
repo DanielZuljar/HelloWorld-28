@@ -3,6 +3,7 @@ from main import main_menu
 from PIL import Image, ImageTk
 from game_text_pages import run_story
 from data import get_json_data, add_character_to_json
+from game_text_pages import add_back_to_main_menu_button
 
 global user_has_not_created_character
 user_has_not_created_character = True
@@ -13,8 +14,16 @@ def return_to_main_menu(root, fontsize):
 
 
 def create_choose_character_screen(root, fontsize, story_id):
+    from main import resize_background
     for widget in root.winfo_children():
         widget.destroy()
+
+    window_width = root.winfo_screenwidth()
+    window_height = root.winfo_screenheight()
+    choose_char_background_image1 = resize_background("../Images/background_image_2_blur.png", window_width, window_height)
+    choose_char_background_label = Label(root, image=choose_char_background_image1)
+    choose_char_background_label.image = choose_char_background_image1
+    choose_char_background_label.place(x=0, y=0, relwidth=1, relheight=1)
 
     root.title("Choose Character")
     choose_character_label = Label(text="Choose your character!")
@@ -25,6 +34,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     frodo_image_clickable = ImageTk.PhotoImage(frodo_image_resized)
     frodo_image_frame = Frame(root)
     frodo_image_frame.pack(side=LEFT, padx=20, pady=20)
+    frodo_image_frame.pack(side=LEFT, pady=20)
     button_frodo = Button(frodo_image_frame, image=frodo_image_clickable,
                           command=lambda: choose_character(root, story_id, "Frodo Baggings", fontsize))
     button_frodo.pack(pady=10)
@@ -36,6 +46,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     gandalf_image_clickable = ImageTk.PhotoImage(gandalf_image_resized)
     gandalf_image_frame = Frame(root)
     gandalf_image_frame.pack(side=LEFT, padx=20, pady=20)
+    gandalf_image_frame.pack(side=LEFT, pady=20)
     button_gandalf = Button(gandalf_image_frame, image=gandalf_image_clickable,
                             command=lambda: choose_character(root, story_id, "Gandalf the Grey", fontsize))
     button_gandalf.pack(pady=10)
@@ -47,6 +58,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     smeagol_image_clickable = ImageTk.PhotoImage(smeagol_image_resized)
     smeagol_image_frame = Frame(root)
     smeagol_image_frame.pack(side=LEFT, padx=20, pady=20)
+    smeagol_image_frame.pack(side=LEFT, pady=20)
     button_smeagol = Button(smeagol_image_frame, image=smeagol_image_clickable,
                             command=lambda: choose_character(root, story_id, "Smeagol", fontsize))
     button_smeagol.pack(pady=10)
@@ -58,6 +70,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     legolas_image_clickable = ImageTk.PhotoImage(legolas_image_resized)
     legolas_image_frame = Frame(root)
     legolas_image_frame.pack(side=LEFT, padx=20, pady=20)
+    legolas_image_frame.pack(side=LEFT, pady=20)
     button_legolas = Button(legolas_image_frame, image=legolas_image_clickable,
                             command=lambda: choose_character(root, story_id, "Legolas", fontsize))
     button_legolas.pack(pady=10)
@@ -69,6 +82,7 @@ def create_choose_character_screen(root, fontsize, story_id):
     gimli_image_clickable = ImageTk.PhotoImage(gimli_image_resized)
     gimli_image_frame = Frame(root)
     gimli_image_frame.pack(side=LEFT, padx=20, pady=20)
+    gimli_image_frame.pack(side=LEFT, pady=20)
     button_gimli = Button(gimli_image_frame, image=gimli_image_clickable,
                           command=lambda: choose_character(root, story_id, "Gimli", fontsize))
     button_gimli.pack(pady=10)
@@ -80,9 +94,11 @@ def create_choose_character_screen(root, fontsize, story_id):
     custom_char_image_clickable = ImageTk.PhotoImage(custom_char_image_resized)
     custom_char_image_frame = Frame(root)
     custom_char_image_frame.pack(side=LEFT, padx=20, pady=20)
+    custom_char_image_frame.pack(side=LEFT, pady=20)
     button_custom_character = Button(custom_char_image_frame, image=custom_char_image_clickable,
                                      command=lambda: make_new_character(root, fontsize, story_id))
     button_custom_character.pack(pady=10)
+    button_custom_character.pack(pady=5)
     label_custom_character = Label(custom_char_image_frame, text="Create\ncustom character", font=("Arial", fontsize))
     label_custom_character.pack()
 
@@ -96,6 +112,8 @@ def create_choose_character_screen(root, fontsize, story_id):
     legolas_image_frame.image = legolas_image_clickable
     gimli_image_frame.image = gimli_image_clickable
     custom_char_image_frame.image = custom_char_image_clickable
+    add_back_to_main_menu_button(root, fontsize)
+
 
 
 def choose_character(root, story_id, character, fontsize):
@@ -209,3 +227,4 @@ def save_character_and_play(username, description, race, item, root, fontsize, s
         update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel",
                             True)
         choose_character(root, story_id, username)
+

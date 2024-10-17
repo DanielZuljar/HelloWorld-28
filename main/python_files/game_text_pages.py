@@ -1,5 +1,7 @@
 import json
 from tkinter import *
+from PIL import Image, ImageTk
+from end_screen import story_won
 from save_file_function import *
 from data import *
 from battle_functions import *
@@ -40,6 +42,7 @@ def run_story(root, story_number, character, fontsize):
         if i["name"] == character:
             character_dict = i
     add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
+    add_back_to_main_menu_button(root, fontsize)
     progress_story(root, story_choices, starting_choice_index, story_number, character_dict, fontsize)
 
 
@@ -77,6 +80,7 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
         widget.destroy()
 
     add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
+    add_back_to_main_menu_button(root, fontsize)
 
     if choice_index < len(story_choices):
         button_frame = Frame(root)
@@ -89,12 +93,21 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
     create_dialogue_label(root, response, fontsize)
 
 
-def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index, story_number, character,
-                fontsize):
+def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index, story_number, character, fontsize):
+    from main import resize_background
     for widget in root.winfo_children():
         widget.destroy()
 
     add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
+    window_width = root.winfo_screenwidth()
+    window_height = root.winfo_screenheight()
+    background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width,
+                                                      window_height)
+    story_background_image_blur = Label(root, image=background_image_during_story)
+    story_background_image_blur.image = background_image_during_story
+    story_background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
+
+    add_back_to_main_menu_button(root, fontsize)
 
     choice_frame = Frame(root)
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
@@ -117,10 +130,19 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
 
 def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, story_choices, choice_index, story_number,
                   character, fontsize):
+    from main import resize_background
     for widget in root.winfo_children():
         widget.destroy()
 
     add_back_to_main_menu_button(root, fontsize)  # Add back to main menu button
+    window_width = root.winfo_screenwidth()
+    window_height = root.winfo_screenheight()
+    background_image_during_story = resize_background('../Images/eye_wallpaper_choice_storys.png', window_width, window_height)
+    story_background_image_blur = Label(root, image=background_image_during_story)
+    story_background_image_blur.image = background_image_during_story
+    story_background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
+
+    add_back_to_main_menu_button(root, fontsize)
 
     choice_frame = Frame(root)
     choice_frame.place(relx=0.5, rely=0.15, anchor='n')
@@ -144,9 +166,12 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     choice_3_btn.pack(side=LEFT, padx=10)
 
     create_dialogue_label(root, dialogue)
+    create_dialogue_label(root, dialogue, fontsize)
 
 
 def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character, fontsize):
+    from end_screen import story_won
+    from end_screen import story_lost
     options = story_choices[choice_index]['options']
     selected_option = options[selected_option_key]
     enemy = []
@@ -171,12 +196,17 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
     print(updated_choice_value)
 
     if choice_index == 7:
+    if choice_index == 7:  # This means it's the last choice
         if updated_choice_value > 0:
-            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character,
-                      fontsize)
+            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character)
+            no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character, fontsize)
+            root.after(1000, lambda: story_won(root, fontsize))  # Correct use of root.after
         else:
-            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character,
-                      fontsize)
+            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character)
+            no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character, fontsize)
+            root.after(1000, lambda: story_lost(root, fontsize))  # Correct use of root.after
+
+
         new_save_data = {
             "character": [],
             "current_story": story_number,
@@ -187,8 +217,7 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
     update_save_file(new_save_data)
     if selected_option['battle']:
         if fight_enemy(character, enemy[0]):
-            no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character,
-                      fontsize)
+            no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
         else:
             no_choice(root, f"You fought bravely, but you were unfortunately killed by the {enemy[0]}", story_choices,
                       choice_index, story_number, character, fontsize)
@@ -197,3 +226,4 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
         no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character, fontsize)
     else:
         progress_story(root, story_choices, choice_index, story_number, character, fontsize)
+

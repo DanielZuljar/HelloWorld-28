@@ -2,6 +2,7 @@ from tkinter import *
 from PIL import Image, ImageTk
 from character_functions import create_choose_character_screen
 from main import resize_background
+from game_text_pages import add_back_to_main_menu_button
 
 
 def return_to_main_menu(root, fontsize):
@@ -39,11 +40,16 @@ def open_new_page(root, story_id, fontsize):
 
     return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize))
     return_button.place(x=1, y=1)
+    add_back_to_main_menu_button(root, fontsize)
+
 
 
 def choose_story_menu(root, fontsize):
     for widget in root.winfo_children():
         widget.destroy()
+
+    add_back_to_main_menu_button(root, fontsize)
+
 
     window_width = root.winfo_screenwidth()
     window_height = root.winfo_screenheight()
@@ -100,3 +106,6 @@ def choose_story_menu(root, fontsize):
 
     return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize))
     return_button.place(x=1, y=1)
+    add_back_to_main_menu_button(root, fontsize)
+
+
