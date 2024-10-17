@@ -150,14 +150,21 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
         "choice_value": updated_choice_value
     }
     print(updated_choice_value)
-    update_save_file(new_save_data)
 
     if choice_index == 7:
         if updated_choice_value > 0:
             no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character)
         else:
             no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character)
-    elif selected_option['battle']:
+        new_save_data = {
+            "character": [],
+            "current_story": story_number,
+            "choice_moment_id": 0,
+            "choice_value": 0
+        }
+
+    update_save_file(new_save_data)
+    if selected_option['battle']:
         if fight_enemy(character, enemy[0]):
             no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character)
         else:
