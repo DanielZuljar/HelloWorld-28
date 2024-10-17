@@ -5,8 +5,6 @@ from data import get_json_data
 save_file = 'user.json'
 data_file = 'data.json'
 
-selected_character = get_json_data('data.json')['characters'][0]
-
 # variabele naam heeft een typefout
 story_numberr = 'story_3'
 
@@ -33,8 +31,16 @@ def load(character, story_number):
 
 def start_new_save(character, story_number):
     data = get_json_data('data.json')
+    print(data)
+    print(data["characters"])
+    character_dict = {}
+    for i in data["characters"]:
+        if i["name"] == character:
+            character_dict = i
+    print(f"test: {character_dict}")
+
     new_save_data = {
-        "character": selected_character,
+        "character": character_dict,
         "inventory": [],
         "current_story": story_number,
         "choice_moment_id": 0,
@@ -69,6 +75,3 @@ def update_save_file(new_save_data):
 
     with open(save_file, 'w') as file:
         json.dump(save_data, file, indent=4)
-
-
-load(selected_character, story_numberr)
