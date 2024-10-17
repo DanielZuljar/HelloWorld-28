@@ -5,6 +5,8 @@ from data import *
 
 selected_character = get_json_data('data.json')['characters'][0]
 
+choice_value = 0
+
 
 def run_story(root, story_number):
     saved_data = load(selected_character, story_number)
@@ -108,7 +110,7 @@ def handle_choice(root, story_choices, choice_index, selected_option_key):
     new_save_data = {
         "character": selected_character,
         "inventory": [],
-        "current_story": "story_1",
+        "current_story": "story_2",
         "choice_moment_id": choice_index,
         "choice_value": selected_option['decision_value']
     }
@@ -124,5 +126,5 @@ def handle_choice(root, story_choices, choice_index, selected_option_key):
 
 root = Tk()
 root.geometry("800x600")
-run_story(root, "story_1")  # Starts story 1
+run_story(root, "story_2")  # Starts story 1
 root.mainloop()
