@@ -69,7 +69,7 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
 
     if choice_index < len(story_choices):
         next_button = Button(button_frame, text="Next", padx=50, pady=20,
-                             command=lambda: progress_story(root, story_choices, choice_index, story_number, character,
+                             command=lambda: progress_story(root, story_choices, choice_index, story_number, character
                                                             fontsize))
         next_button.pack()
 
