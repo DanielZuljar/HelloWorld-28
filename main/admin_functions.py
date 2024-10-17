@@ -1,9 +1,13 @@
 from data import get_json_data
 from tkinter import *
 
+
+
 def update_settings_save(fontsize, volume):
     with open('user_app_preferences.txt', 'w') as file:
         file.write(F'{fontsize}::{volume}')
+
+
 
 def return_to_main_menu(root, fontsize, volume):
     from main import main_menu
@@ -13,8 +17,7 @@ def return_to_main_menu(root, fontsize, volume):
 def create_admin_password_screen(root, fontsize, volume):
     for widget in root.winfo_children():
         widget.destroy()
-
-    root.title("Enable admin settings")
+    root.title("Admin settings")
 
     center_frame = Frame(root)
     center_frame.place(relx=0.5, rely=0.5, anchor=CENTER)
@@ -51,6 +54,3 @@ def add_new_story():
 
 def main():
     print(check_ending_based_on_choices("story_1"))
-
-if __name__ == '__main__':
-    main()

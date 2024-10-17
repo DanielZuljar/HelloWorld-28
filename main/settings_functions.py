@@ -1,11 +1,14 @@
 from tkinter import *
 
 import pygame
+from main import resize_background
 
 
 def update_font_size(font_size):
     font_size_value = int(float(font_size))
     sample_text.config(font=("Arial", font_size_value))
+
+
 
 
 def volume_update(volume):
@@ -42,7 +45,15 @@ def create_settings_menu(root, fontsize):
     global volume_value_label
     for widget in root.winfo_children():
         widget.destroy()
+
     root.title("Settings Menu")
+
+    window_width = root.winfo_screenwidth()
+    window_height = root.winfo_screenheight()
+    background_image_choose_story = resize_background('./Images/lord_background_blur.png', window_width, window_height)
+    background_image_blur = Label(root, image=background_image_choose_story)
+    background_image_blur.image = background_image_choose_story
+    background_image_blur.place(x=0, y=0, relwidth=1, relheight=1)
 
     volume = get_volume()
     volume_value_label = Label(root, text=f"Volume: {volume}")
@@ -62,10 +73,8 @@ def create_settings_menu(root, fontsize):
     sample_text = Label(root, text="This is the current font size.", font=("Arial", fontsize))
     sample_text.pack(pady=20)
 
-    button_admin_setting = Button(root, text="Enable admin setting", font=("Arial", fontsize),
-                                  command=lambda: open_admin_settings(root, fontsize, volume))
+    button_admin_setting = Button(root, text="Enable admin setting", font=("Arial", fontsize), command=lambda: open_admin_settings(root, font_slider.get(), volume_slider.get()))
     button_admin_setting.pack(pady=10)
 
-    return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize),
-                           command=lambda: return_to_main_menu(root, font_slider.get(), volume_slider.get()))
+    return_button = Button(root, text="Save and return to main menu", font=('Arial', fontsize), command=lambda: return_to_main_menu(root, font_slider.get(), volume_slider.get()))
     return_button.place(x=0, y=0)

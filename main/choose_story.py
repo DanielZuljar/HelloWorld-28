@@ -1,6 +1,5 @@
 from tkinter import *
 from PIL import Image, ImageTk
-
 from character_functions import create_choose_character_screen
 from main import resize_background
 
@@ -24,17 +23,13 @@ def open_new_page(root, story_id, fontsize):
     new_label = Label(root, text=f"Your current selected story is... {story_ids[story_id]}", font=('Arial', fontsize))
     new_label.pack(pady=150)
 
-    continue_button = Button(root, text="Continue",
-                             command=lambda: create_choose_character_screen(root, fontsize, story_id),
-                             font=('Arial', fontsize))
+    continue_button = Button(root, text="Continue", command=lambda: create_choose_character_screen(root, fontsize, story_id), font=('Arial', fontsize))
     continue_button.pack(pady=10)
 
-    back_button = Button(root, text="Back To All stories", command=lambda: choose_story_menu(root, fontsize),
-                         font=('Arial', fontsize))
+    back_button = Button(root, text="Back To All stories", command=lambda: choose_story_menu(root, fontsize), font=('Arial', fontsize))
     back_button.pack(pady=10)
 
-    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize),
-                           command=lambda: return_to_main_menu(root, fontsize))
+    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize))
     return_button.place(x=1, y=1)
 
 
