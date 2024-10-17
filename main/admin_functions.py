@@ -1,4 +1,35 @@
 from data import get_json_data
+from tkinter import *
+
+def update_settings_save(fontsize, volume):
+    with open('user_app_preferences.txt', 'w') as file:
+        file.write(F'{fontsize}::{volume}')
+
+def return_to_main_menu(root, fontsize, volume):
+    from main import main_menu
+    update_settings_save(fontsize, volume)
+    main_menu(root, fontsize)
+
+def create_admin_password_screen(root, fontsize, volume):
+    for widget in root.winfo_children():
+        widget.destroy()
+
+    root.title("Enable admin settings")
+
+    # Create a frame to hold the label and input for centering purposes
+    center_frame = Frame(root)
+    center_frame.place(relx=0.5, rely=0.5, anchor=CENTER)  # Place the frame at the center of the root window
+
+    enter_password_label = Label(center_frame, text="Enter password below", font=("Arial", fontsize))
+    password_input = Entry(center_frame, show="*", font=("Arial", fontsize))
+
+    # Add padding to vertically space the label and input
+    enter_password_label.pack(pady=10)
+    password_input.pack(pady=10)
+
+    # Add a return button (remains in the top left corner)
+    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize), command=lambda: return_to_main_menu(root, fontsize, volume))
+    return_button.place(x=1, y=1)
 
 
 def check_ending_based_on_choices(chosen_story):
