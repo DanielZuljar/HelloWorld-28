@@ -45,8 +45,7 @@ def update_is_admin(file_name, value):
         file.truncate()
 
 def check_if_admin(file_name):
-    with open(file_name, "r+") as file:
+    with open(file_name, "r") as file:
         data = json.load(file)
-        if "is_admin" in data:
-            return bool(data["is_admin"])
+        return data["is_admin"]
 

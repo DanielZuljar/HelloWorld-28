@@ -4,7 +4,6 @@ from PIL import Image, ImageTk
 from save_file_function import *
 from data import *
 from battle_functions import *
-admin = check_if_admin("../data_files/data.json")
 
 
 story = ""
@@ -22,6 +21,7 @@ def add_back_to_main_menu_button(root, fontsize):
 
 
 def run_story(root, story_number, character, fontsize):
+    admin = check_if_admin("../data_files/data.json")
     json_data = get_json_data("../data_files/data.json")
     character_dict = {}
     for data in json_data['characters']:
@@ -42,10 +42,10 @@ def run_story(root, story_number, character, fontsize):
         if i["name"] == character:
             character_dict = i
     add_back_to_main_menu_button(root, fontsize)
-    progress_story(root, story_choices, starting_choice_index, story_number, character_dict, fontsize)
+    progress_story(root, story_choices, starting_choice_index, story_number, character_dict, fontsize, admin)
 
 
-def progress_story(root, story_choices, choice_index, story_number, character, fontsize):
+def progress_story(root, story_choices, choice_index, story_number, character, fontsize, admin):
     if choice_index == len(story_choices) - 1:
         return
 
@@ -57,12 +57,12 @@ def progress_story(root, story_choices, choice_index, story_number, character, f
     if num_choices == 2:
         two_choices(root, replace_in_string(options['option1']['text'], character['name']),
                     replace_in_string(options['option2']['text'], character['name']), dialogue, story_choices,
-                    choice_index, story_number, character, fontsize)
+                    choice_index, story_number, character, fontsize, admin)
     elif num_choices == 3:
         three_choices(root, replace_in_string(options['option1']['text'], character['name']),
                       replace_in_string(options['option2']['text'], character['name']),
                       replace_in_string(options['option3']['text'], character['name']),
-                      dialogue, story_choices, choice_index, story_number, character, fontsize)
+                      dialogue, story_choices, choice_index, story_number, character, fontsize, admin)
 
 
 def create_dialogue_label(root, dialogue, fontsize):
@@ -74,7 +74,7 @@ def create_dialogue_label(root, dialogue, fontsize):
     dialogue_label.pack(fill='both', expand=True)
 
 
-def no_choice(root, response, story_choices, choice_index, story_number, character, fontsize):
+def no_choice(root, response, story_choices, choice_index, story_number, character, fontsize, admin):
     for widget in root.winfo_children():
         widget.destroy()
 
@@ -85,14 +85,14 @@ def no_choice(root, response, story_choices, choice_index, story_number, charact
         button_frame.place(relx=0.5, rely=0.15, anchor='n')
         next_button = Button(button_frame, text="Next", padx=50, pady=20,
                              command=lambda: progress_story(root, story_choices, choice_index, story_number, character,
-                                                            fontsize))
+                                                            fontsize, admin))
         next_button.pack()
 
     create_dialogue_label(root, response, fontsize)
 
 
 def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choice_index, story_number, character,
-                fontsize):
+                fontsize, admin):
     from main import resize_background
     for widget in root.winfo_children():
         widget.destroy()
@@ -145,7 +145,7 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
 
 
 def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, story_choices, choice_index, story_number,
-                  character, fontsize):
+                  character, fontsize, admin):
     from main import resize_background
     for widget in root.winfo_children():
         widget.destroy()

@@ -33,7 +33,7 @@ def admin_settings_screen(root, fontsize, volume):
     admin_mode_slider = Scale(center_frame, from_=0, to=1, orient=HORIZONTAL, command=update_admin)
     admin_enabled_text = Label(center_frame, text="", font=("Arial", fontsize))
 
-    if check_if_admin("../data_files/data.json"):
+    if bool(check_if_admin("../data_files/data.json")):
         value = 1
         admin_mode_slider.set(1)
     else:
@@ -43,6 +43,7 @@ def admin_settings_screen(root, fontsize, volume):
     admin_enabled_text.pack()
 
     admin_note = Label(center_frame, text="Note: This admin setting will automatically disable if you close the app", font=("Arial", fontsize), fg="red")
+    admin_note.pack()
     return_button = Button(root, text="Return to main menu", font=("Arial", fontsize),
                            command=lambda: return_to_main_menu(root, fontsize, volume))
     return_button.place(x=1, y=1)
