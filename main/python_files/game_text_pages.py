@@ -1,11 +1,11 @@
-import json
+
 from tkinter import *
 from PIL import Image, ImageTk
-from end_screen import story_won
 from save_file_function import *
 from data import *
 from battle_functions import *
-from settings_functions import return_to_main_menu
+admin = check_if_admin("../data_files/data.json")
+
 
 story = ""
 choice_value = 0
@@ -16,7 +16,7 @@ def add_back_to_main_menu_button(root, fontsize):
     back_button_frame = Frame(root)
     back_button_frame.place(relx=0.95, rely=0.05, anchor='ne')
 
-    back_button = Button(back_button_frame, text="Back to Main Menu", padx=10, pady=5,
+    back_button = Button(back_button_frame, text="Back to Main Menu", padx=10, pady=5, font=("Arial", fontsize),
                          command=lambda: main_menu(root, fontsize))
     back_button.pack()
 
@@ -126,14 +126,14 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
 
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=150, pady=50, image=choice1_image,
                           compound='center',
-                          bg='green' if options['option1']['decision_value'] > 0 else 'red',
+                          bg='green' if options['option1']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
                                                         character, fontsize))
     choice_1_btn.image = choice1_image
 
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50, image=choice2_image,
                           compound='center',
-                          bg='green' if options['option2']['decision_value'] > 0 else 'red',
+                          bg='green' if options['option2']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
                                                         character, fontsize))
     choice_2_btn.image = choice2_image
@@ -165,15 +165,15 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
 
     options = story_choices[choice_index]['options']
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50,
-                          bg='green' if options['option1']['decision_value'] > 0 else 'red',
+                          bg='green' if options['option1']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
                                                         character, fontsize))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=125, pady=50,
-                          bg='green' if options['option2']['decision_value'] > 0 else 'red',
+                          bg='green' if options['option2']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
                                                         character, fontsize))
     choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50,
-                          bg='green' if options['option3']['decision_value'] > 0 else 'red',
+                          bg='green' if options['option3']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option3', story_number,
                                                         character, fontsize))
 

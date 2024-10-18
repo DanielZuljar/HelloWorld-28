@@ -1,4 +1,4 @@
-from data import get_json_data
+from data import update_is_admin, check_if_admin
 from tkinter import *
 
 
@@ -17,14 +17,44 @@ def check_password(input_password, error_label, root, fontsize, volume):
     correct_password = "wachtwoord"
 
     if input_password.get() == correct_password:
-        error_label.config(text="Password correct! Access granted.", fg="green")
-        chosen_story = "example_story"
-        choices = check_ending_based_on_choices(chosen_story)
-        print(choices)
-
+        admin_settings_screen(root, fontsize, volume)
     else:
         error_label.config(text="Incorrect password, please try again.", fg="red")
 
+def admin_settings_screen(root, fontsize, volume):
+    global admin_enabled_text
+    for widget in root.winfo_children():
+        widget.destroy()
+    center_frame = Frame(root)
+    center_frame.place(relx=0.5, rely=0.5, anchor=CENTER)
+    change_admin_mode = Label(center_frame, text="Change admin mode", font=("Arial", fontsize))
+    change_admin_mode.pack()
+
+    admin_mode_slider = Scale(center_frame, from_=0, to=1, orient=HORIZONTAL, command=update_admin)
+    admin_enabled_text = Label(center_frame, text="", font=("Arial", fontsize))
+
+    if check_if_admin("../data_files/data.json"):
+        value = 1
+        admin_mode_slider.set(1)
+    else:
+        value = 0
+    update_admin(value)
+    admin_mode_slider.pack()
+    admin_enabled_text.pack()
+
+    admin_note = Label(center_frame, text="Note: This admin setting will automatically disable if you close the app", font=("Arial", fontsize), fg="red")
+    return_button = Button(root, text="Return to main menu", font=("Arial", fontsize),
+                           command=lambda: return_to_main_menu(root, fontsize, volume))
+    return_button.place(x=1, y=1)
+
+
+def update_admin(value):
+    if int(value) == 1:
+        admin_enabled_text.config(text="Admin mode is currently enabled.\nTry going into one of the stories.\n The option that leads to a good ending will be green\nThe option that leads to a bad ending is red",fg='green')
+        update_is_admin("../data_files/data.json", True)
+    if int(value) == 0:
+        admin_enabled_text.config(text="Admin mode is disabled!", fg='red')
+        update_is_admin("../data_files/data.json", False)
 
 def create_admin_password_screen(root, fontsize, volume):
     for widget in root.winfo_children():
@@ -51,19 +81,6 @@ def create_admin_password_screen(root, fontsize, volume):
                            command=lambda: return_to_main_menu(root, fontsize, volume))
     return_button.place(x=1, y=1)
 
-
-def check_ending_based_on_choices(chosen_story):
-    extracted_choices = []
-    filename = "../data_files/data.json"
-    story_data = get_json_data(filename)["story_data"][f"{chosen_story}"]["choices"]
-    for choice in story_data:
-        choice_info = {"id": choice["id"], "choices": {}}
-        for option_key, option in choice["options"].items():
-            choice_info["choices"][option_key] = option["decision_value"]
-        extracted_choices.append(choice_info)
-    return extracted_choices
-
-
 def add_texts_to_story(story_id):
     pass
 
@@ -71,6 +88,3 @@ def add_texts_to_story(story_id):
 def add_new_story():
     pass
 
-
-def main():
-    print(check_ending_based_on_choices("story_1"))

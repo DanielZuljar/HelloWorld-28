@@ -1,7 +1,8 @@
-import os
+import json
 from tkinter import *
 from music import *
 from PIL import Image, ImageTk
+from data import update_is_admin
 
 
 def go_to_settings(root, fontsize):
@@ -15,15 +16,7 @@ def go_to_story_selection(root, fontsize):
 
 
 def close_application(root):
-    global egg_background
-    for widget in root.winfo_children():
-        widget.destroy()
-    root.title("Bye for now!")
-    root.geometry("400x400")
-    egg_background = ImageTk.PhotoImage(Image.open("../Images/bye.png"))
-    labelimg = Label(root, image=egg_background)
-    labelimg.pack()
-    root.after(1500, root.destroy)
+    root.destroy()
 
 def resize_background(image_path, window_width, window_height):
     image = Image.open(image_path)
@@ -77,6 +70,7 @@ def main_menu(root, fontsize):
 
 
 def main():
+    update_is_admin("../data_files/data.json", False)
     root = Tk()
     root.state("zoomed")
     font_size, sound_settings = user_app_preferences('../data_files/user_app_preferences.txt')

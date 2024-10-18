@@ -1,3 +1,4 @@
+from fileinput import filename
 from tkinter import *
 from main import main_menu
 from PIL import Image, ImageTk
@@ -90,9 +91,9 @@ def create_choose_character_screen(root, fontsize, story_id):
     custom_char_image_frame = Frame(root)
     custom_char_image_frame.pack(side=LEFT, pady=20)
     button_custom_character = Button(custom_char_image_frame, image=custom_char_image_clickable,
-                                     command=lambda: make_new_character(root, fontsize, story_id))
-    button_custom_character.pack(pady=5)
-    label_custom_character = Label(custom_char_image_frame, text="Create\ncustom character", font=("Arial", fontsize))
+                                     command=lambda: custom_character_saved(root, fontsize, story_id))
+    button_custom_character.pack(pady=10)
+    label_custom_character = Label(custom_char_image_frame, text="Custom character", font=("Arial", fontsize))
     label_custom_character.pack()
 
 
@@ -128,12 +129,25 @@ def update_succes_state(text, succes):
 def get_weapon_list_and_description(filename):
     weapon_info = {}
     weapon_names = []
-    raw_data = get_json_data(filename)
-    weapons = raw_data["weapons"]
+    weapons = get_json_data(filename)["weapons"]
     for weapon in weapons:
         weapon_info[weapon["name"]] = weapon["description"]
         weapon_names.append(weapon["name"])
     return weapon_info, weapon_names
+
+def custom_character_saved(root, fontsize, story_id):
+    for widget in root.winfo_children():
+        widget.destroy()
+    custom_users_created_buttons = []
+    for users in get_json_data("../data_files/data.json")["characters"]:
+        if users["id"] <= 5:
+            continue
+        button = Button(root, text=users["name"], font=("Arial", fontsize), command=lambda name=users["name"] : choose_character(root, story_id, name, fontsize))
+        button.pack(pady=20)
+        custom_users_created_buttons.append(button)
+    create_new_character_button = Button(root, text="Create new character", font=("Arial", fontsize), command=lambda : make_new_character(root,fontsize,story_id))
+    create_new_character_button.pack(side=RIGHT, padx=30)
+    add_back_to_main_menu_button(root, fontsize)
 
 
 def make_new_character(root, fontsize, story_id):
@@ -181,6 +195,7 @@ def make_new_character(root, fontsize, story_id):
 
     error_text_message = Label(centered_frame, text="", font=("Arial", fontsize), fg="red")
     error_text_message.pack()
+    add_back_to_main_menu_button(root, fontsize)
 
 
 def save_character_and_play(username, description, race, item, root, fontsize, story_id):
@@ -216,4 +231,4 @@ def save_character_and_play(username, description, race, item, root, fontsize, s
         add_character_to_json("../data_files/data.json", new_character)
         update_succes_state("Je character is sucessvol aangemaakt! Je word automatisch doorgestuurd naar het spel",
                             True)
-        choose_character(root, story_id, username)
+        choose_character(root, story_id, username, fontsize)
