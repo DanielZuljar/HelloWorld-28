@@ -219,7 +219,7 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
         else:
 
             no_choice(root, options['option2']['response'], story_choices, choice_index, story_number, character,
-                      fontsize)
+                      fontsize, admin)
             root.after(1000, lambda: story_lost(root, fontsize))
 
         new_save_data = {
@@ -233,11 +233,11 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
     if selected_option['battle']:
         if fight_enemy(character, enemy[0]):
             no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character,
-                      fontsize)
+                      fontsize, admin)
         else:
             no_choice(root, f"You fought bravely, but you were unfortunately killed by the {enemy[0]}", story_choices,
-                      choice_index, story_number, character, fontsize)
-        progress_story(root, story_choices, choice_index, story_number, character, fontsize)
+                      choice_index, story_number, character, fontsize, admin)
+        progress_story(root, story_choices, choice_index, story_number, character, fontsize, admin)
     elif selected_option['response']:
         no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character, fontsize, admin)
     else:
