@@ -128,14 +128,14 @@ def two_choices(root, choice1_text, choice2_text, dialogue, story_choices, choic
                           compound='center',
                           bg='green' if options['option1']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
-                                                        character, fontsize))
+                                                        character, fontsize, admin))
     choice_1_btn.image = choice1_image
 
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=150, pady=50, image=choice2_image,
                           compound='center',
                           bg='green' if options['option2']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
-                                                        character, fontsize))
+                                                        character, fontsize, admin))
     choice_2_btn.image = choice2_image
 
     choice_1_btn.pack(side=LEFT, padx=10)
@@ -167,15 +167,15 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     choice_1_btn = Button(choice_frame, text=choice1_text, padx=125, pady=50,
                           bg='green' if options['option1']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option1', story_number,
-                                                        character, fontsize))
+                                                        character, fontsize, admin))
     choice_2_btn = Button(choice_frame, text=choice2_text, padx=125, pady=50,
                           bg='green' if options['option2']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option2', story_number,
-                                                        character, fontsize))
+                                                        character, fontsize, admin))
     choice_3_btn = Button(choice_frame, text=choice3_text, padx=125, pady=50,
                           bg='green' if options['option3']['decision_value'] > 0 and admin == True else 'SystemButtonFace',
                           command=lambda: handle_choice(root, story_choices, choice_index + 1, 'option3', story_number,
-                                                        character, fontsize))
+                                                        character, fontsize, admin))
 
     choice_1_btn.pack(side=LEFT, padx=10)
     choice_2_btn.pack(side=LEFT, padx=10)
@@ -184,7 +184,7 @@ def three_choices(root, choice1_text, choice2_text, choice3_text, dialogue, stor
     create_dialogue_label(root, dialogue, fontsize)
 
 
-def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character, fontsize):
+def handle_choice(root, story_choices, choice_index, selected_option_key, story_number, character, fontsize, admin):
     from end_screen import story_won
     from end_screen import story_lost
     options = story_choices[choice_index]['options']
@@ -214,7 +214,7 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
         if updated_choice_value > 0:
 
             no_choice(root, options['option1']['response'], story_choices, choice_index, story_number, character,
-                      fontsize)
+                      fontsize, admin)
             root.after(1000, lambda: story_won(root, fontsize))
         else:
 
@@ -239,6 +239,6 @@ def handle_choice(root, story_choices, choice_index, selected_option_key, story_
                       choice_index, story_number, character, fontsize)
         progress_story(root, story_choices, choice_index, story_number, character, fontsize)
     elif selected_option['response']:
-        no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character, fontsize)
+        no_choice(root, selected_option['response'][0], story_choices, choice_index, story_number, character, fontsize, admin)
     else:
-        progress_story(root, story_choices, choice_index, story_number, character, fontsize)
+        progress_story(root, story_choices, choice_index, story_number, character, fontsize, admin)
